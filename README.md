@@ -15,6 +15,7 @@ Feed back reusable, evidence-backed lessons through reviewed changes to this lib
 | [`REVIEW-GUIDE.md`](REVIEW-GUIDE.md) | What a reviewer (agent or person) reads before looking at any project: a procedure, a catalog of common pitfalls with checks, and a report format. | Add an item when a review finds something new and real; remove items that stop being true. |
 | [`BEST-PRACTICES.md`](BEST-PRACTICES.md) | The current playbook, organized by topic. Each practice says what to do, why, and how to check it. | Edited in place. When a practice changes, rewrite it and note why in the log. |
 | [`LOG.md`](LOG.md) | Dated entries: what happened in a session, what was learned, links to the evidence. | Append only. Newest entry at the top. |
+| [`playbooks/`](playbooks/) | Draft playbooks not yet proven in real work, e.g. [`llm-routing.md`](playbooks/llm-routing.md) for model routing and token budgets. Each says so at the top. | Edited in place. Promote a section to `BEST-PRACTICES.md` once real work backs it up. |
 | [`skills/`](skills/) | Reusable instructions for AI tools, e.g. [`project-review`](skills/project-review/), which makes any review load the guide first. Each comes as `SKILL.md` (Claude) and `PORTABLE.md` (paste into any other tool). | Update both files together. |
 
 ## Adding to it
