@@ -17,7 +17,7 @@ Reusable instructions for AI tools, used across the owner's personal projects. S
 
 1. **It belongs here only if it's general and public-safe.** It helps in more than one project, and nothing in it is private: no employer, customer, people or personal details, private repo links or secret names. Skills that are personal stay in your own Claude account, not in this public repo. (REVIEW-GUIDE `E5`)
 2. **One folder, two files.** `skills/<name>/SKILL.md` with frontmatter `name` equal to the folder name and a `description` that says when to use it. `PORTABLE.md` says `SKILL.md` is the source of truth, and either loads it by link (preferred: nothing to keep in sync) or carries a hand-written version.
-3. **Change both files in the same PR.** If `PORTABLE.md` copies the content rather than linking to `SKILL.md`, a `SKILL.md` change needs a matching `PORTABLE.md` change. A pinned commit must be the same in both.
+3. **Change both files in the same PR.** If `PORTABLE.md` copies the content rather than linking to `SKILL.md`, a `SKILL.md` change needs a matching `PORTABLE.md` change. A change to the frontmatter alone (`name`, `description`) doesn't, since `PORTABLE.md` has its own wording for when to use it. A pinned commit must be the same in both.
 4. **List it** in the table above and in the [`README.md`](../README.md) `skills/` row.
 5. **Say how proven it is.** Mark a new skill as a draft in its table row until real runs back it up, and say how runs get logged (an issue template, or a `LOG.md` entry).
 6. **Log it.** Add a dated entry to [`LOG.md`](../LOG.md) when a skill is added, renamed or meaningfully changed: what changed and why.

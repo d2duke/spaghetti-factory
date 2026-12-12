@@ -4,6 +4,21 @@ Newest first. Each entry: context, what happened, lessons (linked to [BEST-PRACT
 
 ---
 
+## 2026-12-12: No personal names in public skills; the skills check runs on every PR
+
+**Context.** The status audit found the owner's first name in two public skill descriptions (`project-review`, `learning-harvest`), and `main` had no branch protection.
+
+**What happened.**
+- Both descriptions now say "the owner" instead of a first name. Skills are installed in the owner's account, so the name added nothing a model needed.
+- The `check-skills` workflow now runs on every pull request, not only ones that touch skill files, so it can be a required check on `main` without blocking unrelated PRs forever.
+- `check-skills` no longer asks for a `PORTABLE.md` change when only a `SKILL.md`'s frontmatter changed: the description is Claude-only metadata and each `PORTABLE.md` has its own trigger wording.
+
+**Lessons.** A required status check that's filtered by path never reports on PRs outside that path, and those PRs wait on it indefinitely; drop the filter or skip inside the job. A drift check that's stricter than the rule it enforces pushes people to make filler edits; scope it to what actually has to stay in step (2.6).
+
+**Evidence and limits.** `check-skills.py` passes on the frontmatter-only change and still fails when a `SKILL.md` body changes without its copied `PORTABLE.md`.
+
+---
+
 ## 2026-12-12: Release v0.3.0 pins every skill
 
 **Context.** The status audit found `audit-me`'s `PORTABLE.md` loading its rules from `main`, because `v0.2.0` only had the skill under its old name, and the release steps only re-pinned `project-review`.

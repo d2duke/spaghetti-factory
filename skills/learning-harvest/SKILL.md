@@ -1,6 +1,6 @@
 ---
 name: "learning-harvest"
-description: "Use when Colin asks to harvest, collect or pull lessons from his other repos into spaghetti-factory; reads only the repos he names and proposes generalized lessons as a draft PR for his review."
+description: "Use when the owner asks to harvest, collect or pull lessons from their other repos into spaghetti-factory; reads only the repos they name and proposes generalized lessons as a draft PR for their review."
 ---
 
 # Learning harvest

@@ -81,7 +81,13 @@ for d in skill_dirs:
         fail(f"{name}: not listed in README.md")
 
 # Changed together: a SKILL.md change needs a PORTABLE.md change in the same
-# diff, unless PORTABLE.md loads SKILL.md by link instead of copying it.
+# diff, unless PORTABLE.md loads SKILL.md by link instead of copying it, or
+# only the frontmatter changed (name and description are Claude-only metadata;
+# PORTABLE.md has its own ROLE wording).
+def body(text):
+    return re.sub(r"^---\n.*?\n---\n", "", text, count=1, flags=re.S)
+
+
 if len(sys.argv) > 1:
     base = sys.argv[1]
     changed = subprocess.run(
@@ -92,7 +98,11 @@ if len(sys.argv) > 1:
         s, p = f"skills/{name}/SKILL.md", f"skills/{name}/PORTABLE.md"
         if s in changed and p not in changed:
             portable = (SKILLS / name / "PORTABLE.md").read_text()
-            if f"/skills/{name}/SKILL.md" not in portable:
+            before = subprocess.run(
+                ["git", "show", f"{base}:{s}"], cwd=ROOT, capture_output=True, text=True,
+            ).stdout
+            body_changed = body(before) != body((SKILLS / name / "SKILL.md").read_text())
+            if body_changed and f"/skills/{name}/SKILL.md" not in portable:
                 fail(f"{name}: SKILL.md changed but PORTABLE.md didn't. Update both in the same PR.")
 
 if problems:
