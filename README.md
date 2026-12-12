@@ -36,10 +36,11 @@ Consumers read a pinned commit by default, not `main`, so the guidance can't cha
 
 | Release | Commit | Notes |
 | --- | --- | --- |
+| `v0.3.0` | `4ee6f41c53eb444795b706f3f1fe92a696809346` | First release with `audit-me` under its current name, so its `PORTABLE.md` is now pinned too. Adds the skills-library README, the skill rules and the `check-skills` CI check. Review guide and best practices unchanged since `v0.2.0`. |
 | `v0.2.0` | `c9d81243b2cf6f6d2bd7777a3583060ff6348a67` | Adds the December practices (§1.21, §3.10, §4.13), the learning harvest, and the project-plan-auditor skill (renamed `audit-me` after this release). |
 | `v0.1.0` | `1d3fa0e78633958c62ef769b2911f6d4db3e0f4b` | First pinned release: review guide, best practices through the LLM routing playbook. |
 
-To cut a release after guidance changes merge: tag the merge commit (`git tag vX.Y.Z <sha> && git push origin vX.Y.Z`), add a row here, and update the pinned commit in both `skills/project-review/` files in one PR. Projects that keep their own snapshot (such as a curated `learning.json`) bump their pin when they choose to.
+To cut a release after guidance or skill changes merge: tag the merge commit (`git tag vX.Y.Z <sha> && git push origin vX.Y.Z`), add a row here, and in one PR re-pin every skill that reads this repo by link to the new commit (today: both `skills/project-review/` files and `skills/audit-me/PORTABLE.md`; `grep -rn <old-sha> skills/` finds them). CI fails a `PORTABLE.md` that loads its `SKILL.md` from `main`. Projects that keep their own snapshot (such as a curated `learning.json`) bump their pin when they choose to.
 
 ## Adding to it
 Lessons (the notebook):

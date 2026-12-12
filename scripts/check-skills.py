@@ -62,10 +62,18 @@ for d in skill_dirs:
     if "SKILL.md" not in portable or "source of truth" not in portable:
         fail(f"{name}: PORTABLE.md must point to SKILL.md as the source of truth")
 
+    # A PORTABLE.md that loads SKILL.md by link pins it to a release commit, not
+    # main. That self-link's commit is left out of the comparison below, since
+    # SKILL.md can't name the commit it was released in.
+    if f"/main/skills/{name}/SKILL.md" in portable:
+        fail(f"{name}: PORTABLE.md loads SKILL.md from main; pin it to a release commit")
+    self_pins = set(re.findall(rf"/([0-9a-f]{{40}})/skills/{re.escape(name)}/SKILL\.md", portable))
+
     # A pinned commit (e.g. the review guide release) must be the same in both files.
-    if set(SHA.findall(skill)) != set(SHA.findall(portable)):
-        fail(f"{name}: pinned commits differ (SKILL.md {sorted(set(SHA.findall(skill)))}, "
-             f"PORTABLE.md {sorted(set(SHA.findall(portable)))})")
+    skill_pins, portable_pins = set(SHA.findall(skill)), set(SHA.findall(portable)) - self_pins
+    if skill_pins != portable_pins:
+        fail(f"{name}: pinned commits differ (SKILL.md {sorted(skill_pins)}, "
+             f"PORTABLE.md {sorted(portable_pins)})")
 
     if f"({name}/)" not in skills_readme:
         fail(f"{name}: not listed in skills/README.md")

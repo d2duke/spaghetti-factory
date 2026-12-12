@@ -24,7 +24,7 @@ Reusable instructions for AI tools, used across the owner's personal projects. S
 7. **Install it.** After merge, upload `SKILL.md` to your Claude account (or copy the folder to `~/.claude/skills/<name>/`) so it's actually used. The repo copy is the source of truth; re-upload after each change.
 8. **Pin it if other tools read it by link.** Link to a release commit, not `main`, once a release includes the skill under its current name (see "Releases" in the [README](../README.md)).
 
-[`scripts/check-skills.py`](../scripts/check-skills.py) checks rules 2 to 4 in CI on every PR that touches `skills/`. Run it locally with `python3 scripts/check-skills.py origin/main`.
+[`scripts/check-skills.py`](../scripts/check-skills.py) checks rules 2 to 4, and that a linked `PORTABLE.md` isn't reading `main` (rule 8), in CI on every PR that touches `skills/`. Run it locally with `python3 scripts/check-skills.py origin/main`.
 
 ## Logging a real audit run
 

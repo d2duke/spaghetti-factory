@@ -4,6 +4,22 @@ Newest first. Each entry: context, what happened, lessons (linked to [BEST-PRACT
 
 ---
 
+## 2026-12-12: Release v0.3.0 pins every skill
+
+**Context.** The status audit found `audit-me`'s `PORTABLE.md` loading its rules from `main`, because `v0.2.0` only had the skill under its old name, and the release steps only re-pinned `project-review`.
+
+**What happened.**
+- Release `v0.3.0` is tagged at `4ee6f41` (the merge of the skills-library README and the `check-skills` check), the first release with `audit-me` under its current name.
+- `audit-me/PORTABLE.md` and both `project-review` files now pin that commit. The guide and best practices are unchanged since `v0.2.0`, so reviews read the same guide.
+- The README release steps now say to re-pin every skill that reads this repo by link, with a `grep` to find them.
+- `check-skills` now fails a `PORTABLE.md` that loads its own `SKILL.md` from `main`, and leaves that self-link out of the "same pin in both files" comparison, since a skill can't name the commit it was released in.
+
+**Lessons.** A pin needs a release that contains the thing pinned, so a rename restarts the clock. A release step that names one file goes stale as soon as a second file needs the same step; name the rule and give the search that finds every case (2.6).
+
+**Evidence and limits.** `check-skills.py` passes on this change and fails on `audit-me` reading `main` and on a stale pin left in one file. Consumers who copied the old `audit-me` box keep reading `main` until they paste the new one.
+
+---
+
 ## 2026-12-12: The repo becomes a skills library too
 
 **Context.** A status audit of this repo against its founding README (a two-file notebook of AI-coding lessons) found the core rules intact, but the repo had grown into a library of skills used across personal projects, including a general-purpose one (`audit-me`) outside the original scope.
