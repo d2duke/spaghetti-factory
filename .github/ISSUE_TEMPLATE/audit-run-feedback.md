@@ -1,6 +1,6 @@
 ---
 name: Audit run feedback
-about: Record how project-plan-auditor performed on a real plan
+about: Record how audit-me performed on a real plan
 title: "[Audit feedback] <one-line generic description of the plan>"
 labels: audit-feedback
 ---
