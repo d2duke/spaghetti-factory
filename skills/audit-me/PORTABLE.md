@@ -13,7 +13,7 @@ Don't use this for copy edits, factual lookups, or carrying out a decision alrea
 
 STEP 1: LOAD THE RULES FIRST
 Before reviewing, read the current rules. Don't work from memory:
-https://raw.githubusercontent.com/d2duke/spaghetti-factory/main/skills/audit-me/SKILL.md
+https://raw.githubusercontent.com/d2duke/spaghetti-factory/4ee6f41c53eb444795b706f3f1fe92a696809346/skills/audit-me/SKILL.md
 If you can't open links, ask me to paste SKILL.md before you start.
 
 STEP 2: RUN THE AUDIT
@@ -36,4 +36,4 @@ Close with what would flip the verdict and up to three next actions.
 
 ## Notes
 - For a one-way-door decision, use a **fresh chat with no memory of the plan**. The skill will refuse to audit a plan it helped write in the same thread.
-- The link points at `main` for now, because no release includes this skill yet. Once the next release is cut (see "Releases" in the [README](../../README.md)), pin it to that commit like `project-review`, and update the release steps to cover this skill too.
+- The link points at a pinned commit (release `v0.3.0`), so an audit always reads the same rules. When a new release is cut, update the commit here (see "Releases" in the [README](../../README.md)). Read `main` only when you want unreleased changes.
