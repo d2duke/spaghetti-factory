@@ -1,6 +1,6 @@
 ---
 name: "project-review"
-description: "Use when asked to review or check a code project, repo, branch, pull request, or AI agent setup; loads Colin's spaghetti-factory REVIEW-GUIDE.md at a pinned release first and reports in its format."
+description: "Use when asked to review or check a code project, repo, branch, pull request, or AI agent setup; loads the owner's spaghetti-factory REVIEW-GUIDE.md at a pinned release first and reports in its format."
 ---
 
 # Project review
