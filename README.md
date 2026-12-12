@@ -33,6 +33,7 @@ Consumers read a pinned commit by default, not `main`, so the guidance can't cha
 
 | Release | Commit | Notes |
 | --- | --- | --- |
+| `v0.2.0` | `c9d81243b2cf6f6d2bd7777a3583060ff6348a67` | Adds the December practices (§1.21, §3.10, §4.13), the learning harvest, and the project-plan-auditor skill. |
 | `v0.1.0` | `1d3fa0e78633958c62ef769b2911f6d4db3e0f4b` | First pinned release: review guide, best practices through the LLM routing playbook. |
 
 To cut a release after guidance changes merge: tag the merge commit (`git tag vX.Y.Z <sha> && git push origin vX.Y.Z`), add a row here, and update the pinned commit in both `skills/project-review/` files in one PR. Projects that keep their own snapshot (such as a curated `learning.json`) bump their pin when they choose to.
