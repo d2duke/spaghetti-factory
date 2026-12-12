@@ -26,7 +26,7 @@ Newest first. Each entry: context, what happened, lessons (linked to [BEST-PRACT
 
 **Lessons.** Test decision skills empirically with a 2×2 tone-invariance matrix and a bare no-skill control, not just peer review. Put math before the verdict and separate `Pivot` from `Reject`. See practices 1.21 and 2.6.
 
-**Evidence and limits.** Generalized from private skill-calibration runs across four models (16 test issues, single run per cell on two-way-door cases). The full one-way-door workflow and automatic trigger precision remain untested in live calibration runs. The skill itself (v6) now lives in [`skills/project-plan-auditor/`](skills/project-plan-auditor/); real-use feedback is logged with the **Audit run feedback** issue template (see [`skills/README.md`](skills/README.md#logging-a-real-audit-run)).
+**Evidence and limits.** Generalized from private skill-calibration runs across four models (16 test issues, single run per cell on two-way-door cases). The full one-way-door workflow and automatic trigger precision remain untested in live calibration runs. The skill itself (v6) now lives in [`skills/audit-me/`](skills/audit-me/); real-use feedback is logged with the **Audit run feedback** issue template (see [`skills/README.md`](skills/README.md#logging-a-real-audit-run)).
 
 ---
 

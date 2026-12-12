@@ -16,7 +16,7 @@ Feed back reusable, evidence-backed lessons through reviewed changes to this lib
 | [`BEST-PRACTICES.md`](BEST-PRACTICES.md) | The current playbook, organized by topic. Each practice says what to do, why, and how to check it. | Edited in place. When a practice changes, rewrite it and note why in the log. |
 | [`LOG.md`](LOG.md) | Dated entries: what happened in a session, what was learned, links to the evidence. | Append only. Newest entry at the top. |
 | [`playbooks/`](playbooks/) | Draft playbooks not yet proven in real work, e.g. [`llm-routing.md`](playbooks/llm-routing.md) for model routing and token budgets. Each says so at the top. | Edited in place. Promote a section to `BEST-PRACTICES.md` once real work backs it up. |
-| [`skills/`](skills/) | Reusable instructions for AI tools: [`project-review`](skills/project-review/) makes any review or check load the pinned guide first; [`learning-harvest`](skills/learning-harvest/) pulls lessons from other repos into a draft PR. [`project-plan-auditor`](skills/project-plan-auditor/) stress-tests a plan before you commit. Each comes as `SKILL.md` (Claude) and `PORTABLE.md` (paste into any other tool). | Update both files together. |
+| [`skills/`](skills/) | Reusable instructions for AI tools: [`project-review`](skills/project-review/) makes any review or check load the pinned guide first; [`learning-harvest`](skills/learning-harvest/) pulls lessons from other repos into a draft PR. [`audit-me`](skills/audit-me/) stress-tests a plan before you commit. Each comes as `SKILL.md` (Claude) and `PORTABLE.md` (paste into any other tool). | Update both files together. |
 
 ## Two opt-in workflows
 
@@ -33,7 +33,7 @@ Consumers read a pinned commit by default, not `main`, so the guidance can't cha
 
 | Release | Commit | Notes |
 | --- | --- | --- |
-| `v0.2.0` | `c9d81243b2cf6f6d2bd7777a3583060ff6348a67` | Adds the December practices (§1.21, §3.10, §4.13), the learning harvest, and the project-plan-auditor skill. |
+| `v0.2.0` | `c9d81243b2cf6f6d2bd7777a3583060ff6348a67` | Adds the December practices (§1.21, §3.10, §4.13), the learning harvest, and the project-plan-auditor skill (renamed `audit-me` after this release). |
 | `v0.1.0` | `1d3fa0e78633958c62ef769b2911f6d4db3e0f4b` | First pinned release: review guide, best practices through the LLM routing playbook. |
 
 To cut a release after guidance changes merge: tag the merge commit (`git tag vX.Y.Z <sha> && git push origin vX.Y.Z`), add a row here, and update the pinned commit in both `skills/project-review/` files in one PR. Projects that keep their own snapshot (such as a curated `learning.json`) bump their pin when they choose to.

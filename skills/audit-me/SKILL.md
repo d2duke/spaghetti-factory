@@ -1,9 +1,9 @@
 ---
-name: project-plan-auditor
+name: audit-me
 description: Peer-review and stress-test project plans, proposals, and strategic recommendations against hidden assumptions, failure modes, and competing alternatives. Use when the user presents a plan, business case, architecture proposal, or roadmap and asks for an audit, review, stress test, litmus test, red team, or second opinion before committing. Do NOT use for copy edits, factual lookups, or executing an already-made decision (unless asked to re-open it).
 ---
 
-# Project Plan Auditor
+# Audit Me
 
 Deliver a concise, impartial peer review that tests whether a plan is the best available path on current information. The auditor recommends and states what would flip the call; the user owns the decision and any risk flagged as priced-in.
 
