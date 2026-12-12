@@ -1,6 +1,9 @@
 # 🍝 Spaghetti Factory
 
-A shared engineering learning library: a running notebook of what works (and what doesn't) when building software with AI coding agents.
+Two things in one public repo:
+
+1. **A learning notebook:** what works (and what doesn't) when building software with AI coding agents. The log, the best practices, the review guide and the draft playbooks.
+2. **A skills library:** reusable instructions for AI tools that the owner uses across personal projects. Some serve the notebook (reviewing a project, harvesting lessons); others are general-purpose (auditing a plan). See [`skills/README.md`](skills/README.md), including the rules for adding a skill.
 
 ## Shared use across projects
 
@@ -16,7 +19,7 @@ Feed back reusable, evidence-backed lessons through reviewed changes to this lib
 | [`BEST-PRACTICES.md`](BEST-PRACTICES.md) | The current playbook, organized by topic. Each practice says what to do, why, and how to check it. | Edited in place. When a practice changes, rewrite it and note why in the log. |
 | [`LOG.md`](LOG.md) | Dated entries: what happened in a session, what was learned, links to the evidence. | Append only. Newest entry at the top. |
 | [`playbooks/`](playbooks/) | Draft playbooks not yet proven in real work, e.g. [`llm-routing.md`](playbooks/llm-routing.md) for model routing and token budgets. Each says so at the top. | Edited in place. Promote a section to `BEST-PRACTICES.md` once real work backs it up. |
-| [`skills/`](skills/) | Reusable instructions for AI tools: [`project-review`](skills/project-review/) makes any review or check load the pinned guide first; [`learning-harvest`](skills/learning-harvest/) pulls lessons from other repos into a draft PR. [`audit-me`](skills/audit-me/) stress-tests a plan before you commit. Each comes as `SKILL.md` (Claude) and `PORTABLE.md` (paste into any other tool). | Update both files together. |
+| [`skills/`](skills/) | Reusable instructions for AI tools: [`project-review`](skills/project-review/) makes any review or check load the pinned guide first; [`learning-harvest`](skills/learning-harvest/) pulls lessons from other repos into a draft PR. [`audit-me`](skills/audit-me/) stress-tests a plan before you commit. Each comes as `SKILL.md` (Claude) and `PORTABLE.md` (paste into any other tool). | Follow "Adding or changing a skill" in [`skills/README.md`](skills/README.md). CI ([`check-skills`](.github/workflows/check-skills.yml)) checks the two files stay in step. |
 
 ## Two opt-in workflows
 
@@ -39,8 +42,12 @@ Consumers read a pinned commit by default, not `main`, so the guidance can't cha
 To cut a release after guidance changes merge: tag the merge commit (`git tag vX.Y.Z <sha> && git push origin vX.Y.Z`), add a row here, and update the pinned commit in both `skills/project-review/` files in one PR. Projects that keep their own snapshot (such as a curated `learning.json`) bump their pin when they choose to.
 
 ## Adding to it
+Lessons (the notebook):
+
 1. Add a dated entry to the top of `LOG.md`: context, what happened, lessons, links.
 2. If a lesson is a durable rule, add it to `BEST-PRACTICES.md` (or improve an existing one) and tag it with the log date it came from.
 3. Give a practice a "how to check" line only if you can actually check it.
 
 Every lesson should have earned its place in real work. No copying advice that hasn't been tried.
+
+Skills: follow [Adding or changing a skill](skills/README.md#adding-or-changing-a-skill). A skill may start as a draft, but it says so until real runs back it up.
