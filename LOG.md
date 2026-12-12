@@ -4,6 +4,16 @@ Newest first. Each entry: context, what happened, lessons (linked to [BEST-PRACT
 
 ---
 
+## 2026-12-12: Draft LLM routing playbook
+
+**Context.** A planning conversation with an AI assistant produced a four-tier routing plan (subscription, mid, fast, background) plus cost guardrails for spending flat-rate and included API capacity before paying per token.
+
+**What happened.** Saved it as [`playbooks/llm-routing.md`](playbooks/llm-routing.md), marked as a draft. The claim that Max plans include monthly API credits for `claude -p` and the Agent SDK was checked against Anthropic's docs and holds. Model names and per-token prices were not verified.
+
+**Lessons.** None yet. This is a plan, not evidence. Log what happens when it's tried, then promote what works to `BEST-PRACTICES.md`.
+
+---
+
 ## 2026-11-26: From simulated checks to live agent execution
 
 **Context.** A reusable AI engineering crew was exercised in consumer projects and then installed to work on its own repository. The aim was to prove real agent handoffs without weakening independent verification or human approvals.
