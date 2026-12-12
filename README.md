@@ -16,7 +16,26 @@ Feed back reusable, evidence-backed lessons through reviewed changes to this lib
 | [`BEST-PRACTICES.md`](BEST-PRACTICES.md) | The current playbook, organized by topic. Each practice says what to do, why, and how to check it. | Edited in place. When a practice changes, rewrite it and note why in the log. |
 | [`LOG.md`](LOG.md) | Dated entries: what happened in a session, what was learned, links to the evidence. | Append only. Newest entry at the top. |
 | [`playbooks/`](playbooks/) | Draft playbooks not yet proven in real work, e.g. [`llm-routing.md`](playbooks/llm-routing.md) for model routing and token budgets. Each says so at the top. | Edited in place. Promote a section to `BEST-PRACTICES.md` once real work backs it up. |
-| [`skills/`](skills/) | Reusable instructions for AI tools, e.g. [`project-review`](skills/project-review/), which makes any review load the guide first. Each comes as `SKILL.md` (Claude) and `PORTABLE.md` (paste into any other tool). | Update both files together. |
+| [`skills/`](skills/) | Reusable instructions for AI tools: [`project-review`](skills/project-review/) makes any review or check load the pinned guide first; [`learning-harvest`](skills/learning-harvest/) pulls lessons from other repos into a draft PR. Each comes as `SKILL.md` (Claude) and `PORTABLE.md` (paste into any other tool). | Update both files together. |
+
+## Two opt-in workflows
+
+Other projects never depend on this repo or write to it. Both flows are pulled, on demand:
+
+| Flow | Direction | How | Writes |
+| --- | --- | --- | --- |
+| **Check** a repo or branch against this guidance | Project reads this library | [`project-review`](skills/project-review/) skill, reading a pinned release | Nothing, unless the owner asks for changes |
+| **Harvest** lessons from other projects | This library reads projects | [`learning-harvest`](skills/learning-harvest/) skill, run by hand on repos the owner names | One draft PR here, for the owner to review and merge |
+
+## Releases
+
+Consumers read a pinned commit by default, not `main`, so the guidance can't change under them mid-review.
+
+| Release | Commit | Notes |
+| --- | --- | --- |
+| `v0.1.0` | `1d3fa0e78633958c62ef769b2911f6d4db3e0f4b` | First pinned release: review guide, best practices through the LLM routing playbook. |
+
+To cut a release after guidance changes merge: tag the merge commit (`git tag vX.Y.Z <sha> && git push origin vX.Y.Z`), add a row here, and update the pinned commit in both `skills/project-review/` files in one PR. Projects that keep their own snapshot (such as a curated `learning.json`) bump their pin when they choose to.
 
 ## Adding to it
 1. Add a dated entry to the top of `LOG.md`: context, what happened, lessons, links.
