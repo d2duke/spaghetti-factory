@@ -4,6 +4,22 @@ Newest first. Each entry: context, what happened, lessons (linked to [BEST-PRACT
 
 ---
 
+## 2026-12-12: The repo becomes a skills library too
+
+**Context.** A status audit of this repo against its founding README (a two-file notebook of AI-coding lessons) found the core rules intact, but the repo had grown into a library of skills used across personal projects, including a general-purpose one (`audit-me`) outside the original scope.
+
+**What happened.**
+- The README now states both purposes: the learning notebook and the skills library.
+- `skills/README.md` gained rules for adding or changing a skill: public-safe and general, one folder with `SKILL.md` and `PORTABLE.md`, both changed together, listed, marked draft until proven, logged, installed in Claude, pinned once released.
+- The repo hand-synced each skill's two files while teaching practice 2.6 (generate variants, check drift in CI). A small CI check (`scripts/check-skills.py`) now enforces the structural rules and fails a PR that changes a `SKILL.md` without its copied `PORTABLE.md`.
+- The audit also found missing log entries for the harvest flow, the `audit-me` move and rename, and the `v0.2.0` release. Recorded here rather than back-dated: those changes are described in PRs #5 to #8.
+
+**Lessons.** Run the guide on the library itself (4.9): it caught the repo not following its own 2.6 and 4.8. Purpose statements drift as quietly as code; re-read the README when a new kind of content arrives.
+
+**Evidence and limits.** The check was tested by breaking a skill on purpose (wrong name, missing file, mismatched pin, one-sided edit); each failure was reported. It checks structure and pairing, not whether a hand-written `PORTABLE.md` says the same thing as `SKILL.md`; that still needs a reader.
+
+---
+
 ## 2026-12-12: Draft LLM routing playbook
 
 **Context.** A planning conversation with an AI assistant produced a four-tier routing plan (subscription, mid, fast, background) plus cost guardrails for spending flat-rate and included API capacity before paying per token.

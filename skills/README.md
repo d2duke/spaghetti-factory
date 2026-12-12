@@ -1,6 +1,6 @@
 # Skills
 
-Reusable instructions for AI tools. Each skill has its own folder:
+Reusable instructions for AI tools, used across the owner's personal projects. Some serve the learning notebook (`project-review`, `learning-harvest`); others are general-purpose (`audit-me`). Each skill has its own folder:
 
 | File | Use it with |
 | --- | --- |
@@ -10,10 +10,21 @@ Reusable instructions for AI tools. Each skill has its own folder:
 | Skill | What it does |
 | --- | --- |
 | [`project-review`](project-review/) | Loads [`REVIEW-GUIDE.md`](../REVIEW-GUIDE.md) at the pinned release before reviewing or checking a project, branch, PR or agent setup, follows its procedure, and reports in its format. Read-only. |
-| [`learning-harvest`](learning-harvest/) | Reads the repos the owner names (read-only), generalizes reusable lessons, and opens a draft PR here for the owner's privacy and accuracy review. Run by hand. |
+| [`learning-harvest`](learning-harvest/) | Reads the repos the owner names (read-only), generalizes reusable lessons, and opens a draft PR here for the owner's privacy and accuracy review. Run by hand. Draft: not yet run. |
 | [`audit-me`](audit-me/) | Impartial peer review of a plan or proposal before you commit: matches depth to the stakes, tests the status quo and the strongest rival as hard as the plan, and commits to one verdict with what would flip it. v6, validated for reversible decisions only (see the 2026-12-12 calibration entry in [LOG.md](../LOG.md) and practice 1.21). |
 
-When a skill changes, update both files in the same commit.
+## Adding or changing a skill
+
+1. **It belongs here only if it's general and public-safe.** It helps in more than one project, and nothing in it is private: no employer, customer, people or personal details, private repo links or secret names. Skills that are personal stay in your own Claude account, not in this public repo. (REVIEW-GUIDE `E5`)
+2. **One folder, two files.** `skills/<name>/SKILL.md` with frontmatter `name` equal to the folder name and a `description` that says when to use it. `PORTABLE.md` says `SKILL.md` is the source of truth, and either loads it by link (preferred: nothing to keep in sync) or carries a hand-written version.
+3. **Change both files in the same PR.** If `PORTABLE.md` copies the content rather than linking to `SKILL.md`, a `SKILL.md` change needs a matching `PORTABLE.md` change. A pinned commit must be the same in both.
+4. **List it** in the table above and in the [`README.md`](../README.md) `skills/` row.
+5. **Say how proven it is.** Mark a new skill as a draft in its table row until real runs back it up, and say how runs get logged (an issue template, or a `LOG.md` entry).
+6. **Log it.** Add a dated entry to [`LOG.md`](../LOG.md) when a skill is added, renamed or meaningfully changed: what changed and why.
+7. **Install it.** After merge, upload `SKILL.md` to your Claude account (or copy the folder to `~/.claude/skills/<name>/`) so it's actually used. The repo copy is the source of truth; re-upload after each change.
+8. **Pin it if other tools read it by link.** Link to a release commit, not `main`, once a release includes the skill under its current name (see "Releases" in the [README](../README.md)).
+
+[`scripts/check-skills.py`](../scripts/check-skills.py) checks rules 2 to 4 in CI on every PR that touches `skills/`. Run it locally with `python3 scripts/check-skills.py origin/main`.
 
 ## Logging a real audit run
 
