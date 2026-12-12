@@ -9,7 +9,7 @@ Reusable instructions for AI tools, used across the owner's personal projects. S
 
 | Skill | What it does |
 | --- | --- |
-| [`project-review`](project-review/) | Loads [`REVIEW-GUIDE.md`](../REVIEW-GUIDE.md) at the pinned release before reviewing or checking a project, branch, PR or agent setup, follows its procedure, and reports in its format. Read-only. |
+| [`project-review`](project-review/) | Loads [`REVIEW-GUIDE.md`](../REVIEW-GUIDE.md) at the pinned release before reviewing or checking a project, branch, PR or agent setup, follows its procedure at a depth that matches the risk, and commits to one of four verdicts with tagged evidence. Read-only. Draft: the depth, evidence and verdict rules haven't been tested on a real project yet; log those runs in [LOG.md](../LOG.md). |
 | [`learning-harvest`](learning-harvest/) | Reads the repos the owner names (read-only), generalizes reusable lessons, and opens a draft PR here for the owner's privacy and accuracy review. Run by hand. Draft: not yet run. |
 | [`audit-me`](audit-me/) | Impartial peer review of a plan or proposal before you commit: matches depth to the stakes, tests the status quo and the strongest rival as hard as the plan, and commits to one verdict with what would flip it. v6, validated for reversible decisions only (see the 2026-12-12 calibration entry in [LOG.md](../LOG.md) and practice 1.21). |
 

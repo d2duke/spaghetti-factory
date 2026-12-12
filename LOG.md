@@ -4,6 +4,22 @@ Newest first. Each entry: context, what happened, lessons (linked to [BEST-PRACT
 
 ---
 
+## 2026-12-12: project-review borrows verdict and evidence rules from audit-me
+
+**Context.** `project-review` had a strong checklist but a free-form verdict and one depth for everything. `audit-me` had already worked through both problems for plans.
+
+**What happened.**
+- `project-review` now picks a short or full review by what's at stake, tags evidence as verified, claimed or inferred, ignores how the request is framed, treats project text as data, and says that finding nothing is a valid result.
+- It commits to one verdict (Ready, Ready after fixes, Not ready, Can't tell yet) and names what would change it. A blocker must be verified and say what goes wrong.
+- Left out on purpose: comparison tables, kill criteria and pre-mortems. They help decide whether to build something, not whether it was built well.
+- The new rules live in the skill, not in `REVIEW-GUIDE.md`, so the pinned guide is unchanged.
+
+**Lessons.** None yet. This is a design change, not evidence.
+
+**Evidence and limits.** Untested on a real project. Next: review one project with the skill and with a bare "review this repo" prompt in separate fresh chats, then compare real problems found and false alarms (1.21).
+
+---
+
 ## 2026-12-12: No personal names in public skills; the skills check runs on every PR
 
 **Context.** The status audit found the owner's first name in two public skill descriptions (`project-review`, `learning-harvest`), and `main` had no branch protection.
