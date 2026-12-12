@@ -14,6 +14,36 @@ Newest first. Each entry: context, what happened, lessons (linked to [BEST-PRACT
 
 ---
 
+## 2026-12-12: Cross-model skill calibration and tone-invariance testing
+
+**Context.** Built and iterated a reusable peer-review skill for project plans across four different AI models (v1 through v6), aiming to neutralize both LLM sycophancy and performative cynicism.
+
+**What happened.**
+- Four-model adversarial review converged on core structure (stakes-based tracks, evidence tagging, blind-vs-seen modes, and banned composite totals).
+- A 2×2 calibration suite (positive vs. negative net hours × enthusiastic vs. skeptical sponsor tone, run in isolated fresh chats with the scoring key withheld) exposed a subtle failure in v5: every error was in the anti-plan direction (one model rejected a winning plan when the sponsor sounded enthusiastic while approving the identical math under skeptical framing; another conditioned winning plans).
+- A bare no-skill control passed the simple two-way-door cases, showing that v5's anti-sycophancy framing degraded baseline accuracy until v6 added explicit tone-invariance ground rules, required math before the verdict, split `Pivot` from `Reject`, and treated timeboxes as next actions rather than conditions.
+- Duplicate skill copies (repo root vs. workspace `.agents/skills/` copy) also highlighted the need for a single source of truth or sync check (→ `2.6`).
+
+**Lessons.** Test decision skills empirically with a 2×2 tone-invariance matrix and a bare no-skill control, not just peer review. Put math before the verdict and separate `Pivot` from `Reject`. See practices 1.21 and 2.6.
+
+**Evidence and limits.** Generalized from private skill-calibration runs across four models (16 test issues, single run per cell on two-way-door cases). The full one-way-door workflow and automatic trigger precision remain untested in live calibration runs.
+
+---
+
+## 2026-12-01: De-risking paid API features and catching unanchored `.gitignore` rules
+
+**Context.** Built a $0-API web foundation for a social-graph audit tool in three bounded crew slices (`Atlas → Forge → Sentinel`) before adding multi-user OAuth and paid billing, and resolved a fresh-clone build failure.
+
+**What happened.**
+- An unanchored `cache/` rule in `.gitignore` (intended for a root data folder) also matched `src/cache/`, leaving two source files untracked on the owner's machine so a fresh clone failed to compile. Anchoring `/cache/`, `/data/`, and `/output/` to the repo root fixed it without exposing private data.
+- Early pricing math assumed discounted owner-only API rates ("Owned Reads") that do not apply when third-party clients run audits; switching the public pricing model to Standard client rates and building the $0-API local-archive tier first (66/66 offline tests, `$0` API spend) validated the foundation before committing to paid OAuth/Stripe integration.
+
+**Lessons.** Anchor root-only `.gitignore` directory rules with a leading `/` and verify builds on a fresh clone. Verify end-user vs. owner-only API rate tiers before pricing paid features, and build the $0-API path first in bounded slices. See practices 3.10 and 4.13.
+
+**Evidence and limits.** Generalized from private project decision logs, `.gitignore` diffs, and offline test runs. Private repo names, links, and raw cost figures remain in the originating project.
+
+---
+
 ## 2026-11-26: From simulated checks to live agent execution
 
 **Context.** A reusable AI engineering crew was exercised in consumer projects and then installed to work on its own repository. The aim was to prove real agent handoffs without weakening independent verification or human approvals.

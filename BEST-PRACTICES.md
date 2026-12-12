@@ -91,6 +91,10 @@ Don't let the reviewer trust the builder's "tests pass." The review job runs the
 If an agent's environment blocks something (pushing tags, changing repo settings), don't route around the block with another tool. List it as a clear owner step with the exact command or click path.
 *Check:* the final report has an "owner steps" list instead of creative workarounds.
 
+### 1.21 Calibrate decision prompts with a 2×2 tone-invariance matrix and a no-skill control `2026-12-12`
+Cross-model review improves prompt structure, but anti-sycophancy rules can over-correct and make a model reject or hedge sound plans when the user sounds enthusiastic. Test decision skills in fresh chats (scoring key withheld) across a 2×2 matrix of positive/negative expected value × enthusiastic/skeptical framing, alongside a bare no-skill control. Put arithmetic/facts before the verdict, split "do something else" (`Pivot`) from "do nothing" (`Reject`), and treat timeboxes as next actions rather than conditions.
+*Check:* identical facts produce the same verdict under both enthusiastic and skeptical framing, and the skill does not underperform the bare model.
+
 ---
 
 ## 2. Agent briefing and docs
@@ -163,6 +167,10 @@ Sections: **What changed** · **Evidence** (commands and results) · **Not verif
 A private shared repo can serve actions to your other private repos once you set Settings → Actions → General → Access → "Accessible from repositories owned by user." Prefer **composite actions** over reusable workflows when the action needs the shared repo's files (prompts, scripts), because a composite action's whole repo is available at `github.action_path`. Projects call `@v0`. Cut `v1` only after a real end-to-end run works.
 *Check:* projects pin to a major tag; the shared repo's CI runs before each tag move.
 
+### 3.10 Anchor `.gitignore` folder rules to the repo root `2026-12-01`
+An unanchored rule like `cache/` (meant for a root scratch directory) also ignores `src/cache/`, leaving source files untracked on the author's machine while breaking fresh clones and CI. Anchor root-only ignore rules with a leading slash (`/cache/`, `/data/`, `/output/`).
+*Check:* run a clean compile/test from a fresh clone or `git status --ignored` to verify no `src/` directories are ignored.
+
 ---
 
 ## 4. Coding practices
@@ -216,3 +224,7 @@ When agents develop their own tooling, keep execution policy, verification scrip
 ### 4.12 Preflight installation dependencies and real environment `2026-11-26`
 Validate required commands, authentication, configuration, labels, credentials (presence only), plan entitlements and workflow permissions before activation. Provide an actionable error for missing dependencies; validate the resulting state after setup. Offline CI is necessary but does not replace a bounded live test.
 *Check:* run the installer in a clean supported environment and inspect every job's actual result during a controlled pilot.
+
+### 4.13 Verify client-facing API pricing tiers and build the $0-API path first `2026-12-01`
+When an app's unit economics depend on metered third-party APIs, check whether discounted or owner-scoped rate tiers apply to end-user requests before pricing or building paid checkout. Ship the $0-API / local-data foundation in bounded offline-tested slices first, then layer paid API and billing flows once unit economics and refund terms are settled.
+*Check:* pricing formulas cite the end-user rate tier (not owner-only rates), and the free/offline path compiles and passes tests with `$0` API spend.
