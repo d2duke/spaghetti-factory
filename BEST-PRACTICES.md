@@ -95,6 +95,34 @@ If an agent's environment blocks something (pushing tags, changing repo settings
 Cross-model review improves prompt structure, but anti-sycophancy rules can over-correct and make a model reject or hedge sound plans when the user sounds enthusiastic. Test decision skills in fresh chats (scoring key withheld) across a 2×2 matrix of positive/negative expected value × enthusiastic/skeptical framing, alongside a bare no-skill control. Put arithmetic/facts before the verdict, split "do something else" (`Pivot`) from "do nothing" (`Reject`), and treat timeboxes as next actions rather than conditions.
 *Check:* identical facts produce the same verdict under both enthusiastic and skeptical framing, and the skill does not underperform the bare model.
 
+### 1.22 Cap the builder's task size, in files and in faults `2026-12-07`
+Big tasks blow up turn counts: two builder runs, each handed a whole fault report, took about 600 and 300 turns. Keep one builder call to about five files or five faults, and split the rest into further tasks.
+*Check:* no brief hands the builder more than the cap; the report lists any split-off remainder.
+
+### 1.23 Give each item a repair budget `2026-12-07`
+Two repair passes per item; a third means stop and ask the human. Count passes in every report so the budget stays visible.
+*Check:* each report has a "repair passes: n of 2" line per item.
+
+### 1.24 For generated outputs, add a verifier that recomputes the result from source `2026-12-07`
+Code review on synthetic fixtures passed; an independent verifier that recomputed every number in a real output from the raw input then found 15+ faults. Run it after code review, on real input, as its own gate. (Extends 4.3.)
+*Check:* the verifier's report lists the figures recomputed and the mismatches, against a named real input.
+
+### 1.25 Don't save money on review `2026-12-07`
+Reviewer and planner together cost about 6% of a build; the builder cost about half. Cut builder task size (1.22), not review passes.
+*Check:* every merged change has a reviewer verdict.
+
+### 1.26 The orchestrator reads git, never reports `2026-12-07`
+A read-only coordinator that checks every "merged" or "done" against the repository caught a merge claim with nothing merged and stale report lines. (Extends 1.11 to local runs.)
+*Check:* the status file cites commit SHAs and check output, not lead-chat messages.
+
+### 1.27 Match the model to the role, and check it at session start `2026-12-07`
+A lead chat meant for the large model ran on a smaller one and nothing flagged it. Separately, a usage audit found the most expensive model took most of the spend, about two thirds of it on work a cheaper model did equally well, and polling took half of one long session's cost. Planner and reviewer run well on mid-size models; polling and mechanical batch work belong on the cheapest. See the draft [`playbooks/llm-routing.md`](playbooks/llm-routing.md).
+*Check:* the first line of each lead report states the model it ran on.
+
+### 1.28 No sleep-polling `2026-12-07`
+About 30 "sleep, then tail the log" calls were blocked or failed, and subagents had no way to wait. Run in the foreground with a timeout, or in the background and wait for the completion notice.
+*Check:* grep briefs and agent files for `sleep`.
+
 ---
 
 ## 2. Agent briefing and docs
@@ -122,6 +150,18 @@ Proposals go under a section marked "proposed." The ADR changes only after appro
 ### 2.6 One source of truth; generate the variants `2026-11-22`
 When the same content must exist in several formats (neutral roles plus a Claude plugin, say), write it once and generate the rest with a script. CI fails if the generated copies drift.
 *Check:* the generated files say "generated, don't edit" and a drift check runs in CI.
+
+### 2.7 One brief format for every batch `2026-12-07`
+Sections: **Read first · Branch · Files you own · Files you must not touch · Items · Rules · Never · Done when · Report**. "Files you own" and "must not touch" are what made parallel chats safe. Extends the task contract (1.8).
+*Check:* two briefs running at once have no file in common under "Files you own".
+
+### 2.8 Every verdict and report goes to a fixed-name file `2026-12-07`
+A reviewer's nit list that lived only in a transcript was lost; one milestone wrote no report at all. Persist each review verdict and each lead report to a known path before the chat ends.
+*Check:* for every merged batch, a report file and a review file exist.
+
+### 2.9 Write the environment into `AGENTS.md` once `2026-12-07`
+About 80 tool errors came from five causes: the wrong interpreter, git root vs. parent folder, inline-script quoting, check commands not on the permission allowlist, and polling. A one-time "doctor" step records the interpreter path, the git root, "write scripts to files, don't inline them", and a starter allowlist for the project's own check commands.
+*Check:* `AGENTS.md` has an Environment section, and a fresh chat runs the check suite with no permission prompts.
 
 ---
 
@@ -170,6 +210,14 @@ A private shared repo can serve actions to your other private repos once you set
 ### 3.10 Anchor `.gitignore` folder rules to the repo root `2026-12-01`
 An unanchored rule like `cache/` (meant for a root scratch directory) also ignores `src/cache/`, leaving source files untracked on the author's machine while breaking fresh clones and CI. Anchor root-only ignore rules with a leading slash (`/cache/`, `/data/`, `/output/`).
 *Check:* run a clean compile/test from a fresh clone or `git status --ignored` to verify no `src/` directories are ignored.
+
+### 3.11 Local, no-remote mode needs its own merge rule `2026-12-07`
+Roles written for GitHub assume issues and PRs; locally, "PR" means a branch, and every brief had to redefine it. "Never merge" was broken repeatedly on a human's in-chat say-so. Pick one: keep "never merge", or record a procedure: an explicit authorization line from the human, `--no-ff`, checks re-run on main, the merge SHA written into the report.
+*Check:* every merge commit on main has a matching authorization and check result in a report file.
+
+### 3.12 Parallel chats: verify the precondition, isolate writers, keep testers read-only `2026-12-07`
+One chat started before its prerequisite reached main; a test chat edited the text it was grading, so the score didn't belong to one fixed version. Each chat checks that its precondition commit is on main and refuses if not; each writing chat gets its own worktree; test chats never write.
+*Check:* each brief names its precondition SHA; `git worktree list` shows one worktree per writing chat.
 
 ---
 
@@ -228,3 +276,11 @@ Validate required commands, authentication, configuration, labels, credentials (
 ### 4.13 Verify client-facing API pricing tiers and build the $0-API path first `2026-12-01`
 When an app's unit economics depend on metered third-party APIs, check whether discounted or owner-scoped rate tiers apply to end-user requests before pricing or building paid checkout. Ship the $0-API / local-data foundation in bounded offline-tested slices first, then layer paid API and billing flows once unit economics and refund terms are settled.
 *Check:* pricing formulas cite the end-user rate tier (not owner-only rates), and the free/offline path compiles and passes tests with `$0` API spend.
+
+### 4.14 Log every change to a frozen baseline before rebuilding `2026-12-07`
+Golden-output tests are only useful if baseline changes are deliberate. Write down why each baseline changed, in a dated log, before regenerating it.
+*Check:* each baseline diff in git has a matching log entry.
+
+### 4.15 A shared-library fix invalidates every output built before it `2026-12-07`
+An output proven clean was built before later fixes to shared code and never rebuilt on the new main. Proof belongs to one revision (`A4`); after a shared change, rebuild and re-verify, or mark the old output superseded.
+*Check:* each delivered output names the commit it was built from, and that commit is current main.

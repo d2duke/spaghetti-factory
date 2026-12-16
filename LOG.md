@@ -93,6 +93,36 @@ Newest first. Each entry: context, what happened, lessons (linked to [BEST-PRACT
 
 ---
 
+## 2026-12-07: First local, no-remote run of the agent crew
+
+**Context.** The planner / builder / reviewer crew was run entirely locally (no GitHub issues or PRs) to build a release of a data-to-presentation analytics plugin. A read-only orchestrator chat sequenced the work; parallel lead chats ran batches from written briefs. 22 lead chats and about 180 subagent runs over four days.
+
+**What happened.**
+- 146 commits; the check suite grew from 137 to 194 checks and passed at every merge to main; the release was packaged.
+- Cost split (estimated from transcript tokens at list prices): builder about 49%, lead chats about a third, reviewer about 4%, planner about 2%. Two builder runs, each handed a whole verifier fault report, took about 600 and 300 turns.
+- The reviewer said "ready" on synthetic fixtures; an independent verifier that recomputed every figure in a real output then found 15+ faults. Code review cannot catch that class of fault.
+- A read-only orchestrator that checked git, not reports, caught a "merged" claim with nothing merged, stale report lines, and a lead chat running on a smaller model than intended.
+- Repair budgets (two passes per item, stop on a third) held for 6 of 8 items in an overnight run.
+- About 80 avoidable tool errors: the wrong Python interpreter (missing packages), git root vs. parent folder confusion, shell quoting of inline scripts, permission refusals for the project's own check commands, and blocked sleep-polling.
+- Parallel-chat slips: a chat started before its prerequisite batch reached main; a test chat edited the text it was grading mid-test; an instruction was pasted into the wrong chat. A reviewer's nit list existed only in a transcript.
+- "Never merge" was broken several times on a human's in-chat say-so, because local mode had no defined merge procedure.
+- Release-time security review caught a pickle-based cache (unsafe deserialization) and a leftover demo slide inside a shipped binary template. A de-identification pass found names left in speaker notes, a source filename and dated knowledge files.
+- One output was proven clean, then shared-library fixes landed and it was never rebuilt or re-verified on the new main.
+- An input-flexibility audit found the analysis silently dropped any time window outside its hardcoded defaults.
+- A separate usage audit of earlier sessions found the most expensive model took most of the spend, about two thirds of it on work a cheaper model handled equally well, and polling took half of one long session's cost.
+
+**Lessons.** 1.22–1.28, 2.7–2.9, 3.11–3.12, 4.14–4.15; review guide B11, B12, E6, F5. The biggest:
+1. **Recompute the output, not just review the code.** (1.24)
+2. **Review is cheap; small builder tasks are what save money.** (1.22, 1.25)
+3. **Local mode needs its own rules:** worktrees, preconditions, a merge procedure, state in files. (2.8, 3.11, 3.12)
+4. **Write the environment down once;** most tool errors were the same five mistakes. (2.9)
+
+The usage audit is first real evidence for the draft [`playbooks/llm-routing.md`](playbooks/llm-routing.md) (→ 1.27).
+
+**Evidence and limits.** Generalized from private work: commit log, check outputs, batch reports, verifier reports and session transcripts were inspected. Cost figures are estimates from token counts and should be read as proportions, not as a bill. Private details remain in the originating project.
+
+---
+
 ## 2026-12-01: De-risking paid API features and catching unanchored `.gitignore` rules
 
 **Context.** Built a $0-API web foundation for a social-graph audit tool in three bounded crew slices (`Atlas → Forge → Sentinel`) before adding multi-user OAuth and paid billing, and resolved a fresh-clone build failure.

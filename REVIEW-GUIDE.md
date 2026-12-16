@@ -55,6 +55,8 @@ Tags: **[field]** = documented widely by others (sources at the end). **[ours]**
 - **B8 · Plausible but untested edge cases.** [field] The happy path works; empty input, pagination limits, time zones, retries and rate limits don't. *Check:* name 3 edge cases and look for a test of each.
 - **B9 · Over-engineering.** [field/ours] Abstraction layers, defensive code and tests for cases that can't happen, or infrastructure built before the need exists. *Check:* for each new layer, ask what concrete problem it solves today. (`C1`)
 - **B10 · Tests that pass for the wrong reason.** [ours] A second safety net can hide the one a test claims to check. *Check:* break the code under test on purpose; the test must fail. (§4.7)
+- **B11 · Hardcoded input assumptions that drop data silently.** [ours] An analysis kept only its default time windows and returned an empty result, with no warning, for any other. *Check:* run with a valid input that lacks the default fields; it must either work or fail loudly. (log 2026-12-07)
+- **B12 · Unsafe deserialization in caches.** [field/ours] A `pickle`-based cache runs arbitrary code if the file is replaced. *Check:* grep for `pickle`, `read_pickle` and `yaml.load` without a safe loader; prefer a plain data format. (log 2026-12-07)
 
 ### C. Agent architecture
 
@@ -96,6 +98,7 @@ Tags: **[field]** = documented widely by others (sources at the end). **[ours]**
 - **E3 · Reruns create duplicates.** [ours] *Check:* run it twice; the second run changes nothing. Dedupe on a stable key (canonical URL, requisition ID).
 - **E4 · Overwriting human-owned fields.** [ours] *Check:* sync code has an explicit list of fields it may write; user notes and decisions are never touched.
 - **E5 · Private details headed somewhere public.** [ours] *Check:* before publishing or pushing, confirm the target's visibility (`gh api repos/OWNER/REPO --jq .visibility`) and scan for names, personal context, private repo links, secret names and PII.
+- **E6 · Data left inside shipped binaries.** [ours] A shipped template still held a demo slide with sample data; names survived in speaker notes and a source filename. *Check:* unzip and grep shipped Office files, image metadata and fixtures for names and figures; a text search of the repo alone misses them. (Extends `E5`; log 2026-12-07)
 
 ### F. Docs and status
 
@@ -103,6 +106,7 @@ Tags: **[field]** = documented widely by others (sources at the end). **[ours]**
 - **F2 · Dated evidence presented as current.** [ours] *Check:* files with dates or old counts are archived or marked frozen, with a pointer to where current data lives. (§2.2)
 - **F3 · Outstanding actions scattered.** [ours] *Check:* one checklist answers "what's next, and who owns it?" (§2.4)
 - **F4 · Decisions recorded before they're accepted.** [ours] *Check:* the ADR or decision log contains only approved items. (§2.5)
+- **F5 · "Done but unverified" carried by hand.** [ours] About 40 lines of unverified items were tracked manually in `AGENTS.md`. *Check:* one ledger lists each done-but-unverified item with what would verify it, and release notes cite it. (§1.15; log 2026-12-07)
 
 ---
 
