@@ -49,7 +49,7 @@ Work through them in one pass by default. Use parallel agents only if the owner 
 
 Tag every claim the answer rests on:
 
-- **[verified]**: you opened the source and it supports the claim.
+- **[verified]**: you opened the source and it supports the claim. Write **[verified, part read]** if you read only part of it, or only a tool's summary of it.
 - **[claimed]**: an interested party says so (a vendor about its own product), or you saw it only in a preview or secondhand.
 - **[inferred]**: your own reasoning or estimate. A calculation carries the weakest tag among its inputs.
 

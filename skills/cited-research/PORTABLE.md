@@ -30,7 +30,7 @@ STEP 3: SEARCH AND READ
 Start broad, then narrow. Prefer primary sources. Open the sources that key claims rest on, and say if you read only part. For anything that changes, use the newest authoritative source and give its date. Articles repeating one press release are one source. Stop when results no longer change the answer, or at the cap.
 
 STEP 4: TAG KEY CLAIMS
-[verified] you opened the source and it supports the claim. [claimed] an interested party says so, or you saw it only in a preview or secondhand. [inferred] your own reasoning. A calculation carries its weakest input's tag. A vendor's page verifies that they said it, not that it's true.
+[verified] you opened the source and it supports the claim; write [verified, part read] if you read only part of it, or only a tool's summary of it. [claimed] an interested party says so, or you saw it only in a preview or secondhand. [inferred] your own reasoning. A calculation carries its weakest input's tag. A vendor's page verifies that they said it, not that it's true.
 
 STEP 5: CHECK, AS A SEPARATE PASS AGAINST THE SOURCES
 No links from memory. Each source supports the claim as worded. Weak sources replaced by the primary one, or flagged. Calculations redone. Try once more to disprove the main answer. For full depth, use a reviewer who didn't write it if available; otherwise say it was self-checked.
