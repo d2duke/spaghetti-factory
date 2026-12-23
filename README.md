@@ -3,7 +3,7 @@
 Two things in one public repo:
 
 1. **A learning notebook:** what works (and what doesn't) when building software with AI coding agents. The log, the best practices, the review guide and the draft playbooks.
-2. **A skills library:** reusable instructions for AI tools that the owner uses across personal projects. Some serve the notebook (reviewing a project, harvesting lessons); others are general-purpose (auditing a plan). See [`skills/README.md`](skills/README.md), including the rules for adding a skill.
+2. **A skills library:** reusable instructions for AI tools that the owner uses across personal projects. Some serve the notebook (reviewing a project, harvesting lessons); others are general-purpose (auditing a plan, researching a question). See [`skills/README.md`](skills/README.md), including the rules for adding a skill.
 
 ## Shared use across projects
 
@@ -19,7 +19,7 @@ Feed back reusable, evidence-backed lessons through reviewed changes to this lib
 | [`BEST-PRACTICES.md`](BEST-PRACTICES.md) | The current playbook, organized by topic. Each practice says what to do, why, and how to check it. | Edited in place. When a practice changes, rewrite it and note why in the log. |
 | [`LOG.md`](LOG.md) | Dated entries: what happened in a session, what was learned, links to the evidence. | Append only. Newest entry at the top. |
 | [`playbooks/`](playbooks/) | Draft playbooks not yet proven in real work, e.g. [`llm-routing.md`](playbooks/llm-routing.md) for model routing and token budgets. Each says so at the top. | Edited in place. Promote a section to `BEST-PRACTICES.md` once real work backs it up. |
-| [`skills/`](skills/) | Reusable instructions for AI tools: [`project-review`](skills/project-review/) makes any review or check load the pinned guide first; [`learning-harvest`](skills/learning-harvest/) pulls lessons from other repos into a draft PR. [`audit-me`](skills/audit-me/) stress-tests a plan before you commit. Each comes as `SKILL.md` (Claude) and `PORTABLE.md` (paste into any other tool). | Follow "Adding or changing a skill" in [`skills/README.md`](skills/README.md). CI ([`check-skills`](.github/workflows/check-skills.yml)) checks the two files stay in step. |
+| [`skills/`](skills/) | Reusable instructions for AI tools: [`project-review`](skills/project-review/) makes any review or check load the pinned guide first; [`learning-harvest`](skills/learning-harvest/) pulls lessons from other repos into a draft PR. [`audit-me`](skills/audit-me/) stress-tests a plan before you commit. [`cited-research`](skills/cited-research/) answers a question with a checked, sourced report (draft). Each comes as `SKILL.md` (Claude) and `PORTABLE.md` (paste into any other tool). | Follow "Adding or changing a skill" in [`skills/README.md`](skills/README.md). CI ([`check-skills`](.github/workflows/check-skills.yml)) checks the two files stay in step. |
 
 ## Two opt-in workflows
 

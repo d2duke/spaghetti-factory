@@ -4,6 +4,24 @@ Newest first. Each entry: context, what happened, lessons (linked to [BEST-PRACT
 
 ---
 
+## 2026-12-22: New draft skill, cited-research
+
+**Context.** The library could audit a plan and review a build, but had nothing for finding out what's true first. A public deep-research agent template covered the basics: decompose, search, read, synthesize, check citations.
+
+**What happened.**
+- `cited-research` keeps the template's five steps and drops its vendor-specific model and tool settings (1.17).
+- Borrowed from `audit-me` and `project-review`: depth by stakes, evidence tags, ignoring how the request is framed, treating sources as data, and saying what would change the answer.
+- Applied from the playbook: caps on searches (1.12), one pass before parallel agents (1.1), failures reported as failures (1.18), and a separate check against the sources (1.4, 1.24).
+- Borrowed from Anthropic's [write-up of its research system](https://www.anthropic.com/engineering/multi-agent-research-system): start broad then narrow, scale effort to the question, and give each parallel agent clear boundaries.
+- After one test run, added a **[verified, part read]** tag.
+- Changed from the template: "read every source in full" became "open what key claims rest on, and say if you read only part", which is a rule a run can actually meet.
+
+**Lessons.** An evidence tag has to show how much of a source was read. In the test run, "verified" hid that one key study was only partly read; the run notes were the only place that said so.
+
+**Evidence and limits.** One full-depth run on a broad market question, in the same chat that wrote the skill, so it's a weak test. It surfaced a source conflict and marked vendor claims as claims. It was self-checked, with no bare-prompt control. The search caps and word counts are starting guesses. Next: run a few real questions with the skill and with a bare "research this" prompt in separate fresh chats, then compare citation errors, missed counter-evidence and cost (1.21).
+
+---
+
 ## 2026-12-12: project-review borrows verdict and evidence rules from audit-me
 
 **Context.** `project-review` had a strong checklist but a free-form verdict and one depth for everything. `audit-me` had already worked through both problems for plans.
