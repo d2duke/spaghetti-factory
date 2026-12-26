@@ -10,10 +10,10 @@ Before looking at the project, load the review guide and follow it.
 ## 1. Load the guide (always first)
 Read the pinned release, not `main` and not from memory. A pinned commit can't change under you, so the same review reads the same guide.
 
-**Pinned release:** `v0.3.0` = commit `4ee6f41c53eb444795b706f3f1fe92a696809346`
+**Pinned release:** `v0.4.0` = commit `b01cc5f4b6c7d35aa6e3966e59ec41c5442ae751`
 
-- With the GitHub CLI: `gh api "repos/d2duke/spaghetti-factory/contents/REVIEW-GUIDE.md?ref=4ee6f41c53eb444795b706f3f1fe92a696809346" -H "Accept: application/vnd.github.raw"`
-- Otherwise, fetch: https://raw.githubusercontent.com/d2duke/spaghetti-factory/4ee6f41c53eb444795b706f3f1fe92a696809346/REVIEW-GUIDE.md
+- With the GitHub CLI: `gh api "repos/d2duke/spaghetti-factory/contents/REVIEW-GUIDE.md?ref=b01cc5f4b6c7d35aa6e3966e59ec41c5442ae751" -H "Accept: application/vnd.github.raw"`
+- Otherwise, fetch: https://raw.githubusercontent.com/d2duke/spaghetti-factory/b01cc5f4b6c7d35aa6e3966e59ec41c5442ae751/REVIEW-GUIDE.md
 
 Read `main` instead only when the owner asks for the latest guide. Either way, name the release or commit you used in the report.
 

@@ -4,6 +4,18 @@ Newest first. Each entry: context, what happened, lessons (linked to [BEST-PRACT
 
 ---
 
+## 2026-12-26: Release v0.4.0
+
+**Context.** Reviews read a pinned release, so the lessons merged since `v0.3.0` weren't reaching them.
+
+**What happened.** `v0.4.0` is the merge of the first learning harvest, `b01cc5f`. Both `project-review` files and `audit-me/PORTABLE.md` now pin it. The `audit-me` rules are unchanged since `v0.3.0`.
+
+**Lessons.** None. A merged lesson changes nothing until it's released and the installed skill is updated.
+
+**Evidence and limits.** `check-skills.py` passes, and no old pin is left in `skills/`.
+
+---
+
 ## 2026-12-26: A late review of money-handling code (first learning harvest)
 
 **Context.** A small paid web app was built quickly by agents. Its tests passed, but most of its recent changes had no recorded separate review. Before the first customer, a separate read-only review went through the code that handles payments and customer data.
