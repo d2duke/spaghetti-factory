@@ -94,11 +94,12 @@ Tags: **[field]** = documented widely by others (sources at the end). **[ours]**
 ### E. Data and integrations
 
 - **E1 · Partial pagination accepted as complete.** [ours] *Check:* the code proves it reached the last page (a declared total, an end cursor) and fails rather than publishing a partial set.
-- **E2 · Failure read as absence.** [ours] A 403, 429 or timeout is not "removed" or "closed." *Check:* trace an error path all the way to the user-facing result.
-- **E3 · Reruns create duplicates.** [ours] *Check:* run it twice; the second run changes nothing. Dedupe on a stable key (canonical URL, requisition ID).
+- **E2 · Failure read as absence.** [ours] A 403, 429 or timeout is not "removed" or "closed." Neither is a 200 whose body holds errors and no data. *Check:* trace an error path all the way to the user-facing result, including an error body sent with a success status. (log 2026-12-26)
+- **E3 · Reruns create duplicates.** [ours] *Check:* run it twice; the second run changes nothing. Dedupe on a stable key (canonical URL, requisition ID). Then send two requests at once, before the first is confirmed; for a payment or booking, only one may stay usable. (§4.16; log 2026-12-26)
 - **E4 · Overwriting human-owned fields.** [ours] *Check:* sync code has an explicit list of fields it may write; user notes and decisions are never touched.
 - **E5 · Private details headed somewhere public.** [ours] *Check:* before publishing or pushing, confirm the target's visibility (`gh api repos/OWNER/REPO --jq .visibility`) and scan for names, personal context, private repo links, secret names and PII.
 - **E6 · Data left inside shipped binaries.** [ours] A shipped template still held a demo slide with sample data; names survived in speaker notes and a source filename. *Check:* unzip and grep shipped Office files, image metadata and fixtures for names and figures; a text search of the repo alone misses them. (Extends `E5`; log 2026-12-07)
+- **E7 · Outside events assumed to arrive in order.** [ours] A cancellation or refund that arrived before the event it cancels matched nothing and was dropped, but the sender was told it was received; the later event then went through as valid. *Check:* deliver the pair in reverse, then replay both; the end state must be the same as in the normal order. An event that matches nothing is saved or retried, never just acknowledged. (§4.16; log 2026-12-26)
 
 ### F. Docs and status
 
