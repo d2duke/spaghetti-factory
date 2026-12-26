@@ -4,6 +4,24 @@ Newest first. Each entry: context, what happened, lessons (linked to [BEST-PRACT
 
 ---
 
+## 2026-12-26: A late review of money-handling code (first learning harvest)
+
+**Context.** A small paid web app was built quickly by agents. Its tests passed, but most of its recent changes had no recorded separate review. Before the first customer, a separate read-only review went through the code that handles payments and customer data.
+
+**What happened.**
+- The test suite was fully green (about 250 tests). The review still found real defects, each reproduced with stand-ins for the outside services. Three are now fixed and merged:
+  - a refund that arrived before its purchase was dropped, so the purchase later counted as paid;
+  - a success response holding only errors was read as an empty last page, so a job could finish with records missing;
+  - two open tabs could each start a checkout that could be paid.
+- Each fix came with tests that failed on the old code.
+- The guide already had the ideas behind the second and third (`E2`, `E3`), but its checks didn't name those cases. Nothing in it covered the first.
+
+**Lessons.** New: 4.16 and review guide E7. Sharper: 1.25, E2, E3. The main one: a test for each step doesn't test the sequence.
+
+**Evidence and limits.** Generalized from private PRs and CI runs. One project and one review, all tested with stand-ins, never against the live services. The new checks haven't yet been used to find a problem in a second project.
+
+---
+
 ## 2026-12-22: New draft skill, cited-research
 
 **Context.** The library could audit a plan and review a build, but had nothing for finding out what's true first. A public deep-research agent template covered the basics: decompose, search, read, synthesize, check citations.

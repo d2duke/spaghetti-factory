@@ -108,7 +108,7 @@ Code review on synthetic fixtures passed; an independent verifier that recompute
 *Check:* the verifier's report lists the figures recomputed and the mismatches, against a named real input.
 
 ### 1.25 Don't save money on review `2026-12-07`
-Reviewer and planner together cost about 6% of a build; the builder cost about half. Cut builder task size (1.22), not review passes.
+Reviewer and planner together cost about 6% of a build; the builder cost about half. Cut builder task size (1.22), not review passes. If code that handles money or personal data merged without a separate review, review it before real customers use it: one such late review found real defects behind a fully passing test suite (log 2026-12-26).
 *Check:* every merged change has a reviewer verdict.
 
 ### 1.26 The orchestrator reads git, never reports `2026-12-07`
@@ -284,3 +284,7 @@ Golden-output tests are only useful if baseline changes are deliberate. Write do
 ### 4.15 A shared-library fix invalidates every output built before it `2026-12-07`
 An output proven clean was built before later fixes to shared code and never rebuilt on the new main. Proof belongs to one revision (`A4`); after a shared change, rebuild and re-verify, or mark the old output superseded.
 *Check:* each delivered output names the commit it was built from, and that commit is current main.
+
+### 4.16 Test the order, the repeat and the overlap, not just each step `2026-12-26`
+Tests that send each event once, in the expected order, can all pass while the sequence is broken. For anything driven by webhooks, retries or several open tabs, test three more cases: events in reverse order, the same event twice, and two requests at once. (Extends `B8`.)
+*Check:* each state-changing outside event has a reversed, a replayed and an overlapping test, and each fix's test failed on the old code (4.7).
