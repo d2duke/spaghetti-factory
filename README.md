@@ -36,6 +36,7 @@ Consumers read a pinned commit by default, not `main`, so the guidance can't cha
 
 | Release | Commit | Notes |
 | --- | --- | --- |
+| `v0.4.0` | `b01cc5f4b6c7d35aa6e3966e59ec41c5442ae751` | Adds the lessons from the first local crew run (§1.22–1.28, 2.7–2.9, 3.11–3.12, 4.14–4.15; B11, B12, E6, F5) and the first learning harvest (§4.16, E7; sharper §1.25, E2, E3), plus the draft `cited-research` skill. |
 | `v0.3.0` | `4ee6f41c53eb444795b706f3f1fe92a696809346` | First release with `audit-me` under its current name, so its `PORTABLE.md` is now pinned too. Adds the skills-library README, the skill rules and the `check-skills` CI check. Review guide and best practices unchanged since `v0.2.0`. |
 | `v0.2.0` | `c9d81243b2cf6f6d2bd7777a3583060ff6348a67` | Adds the December practices (§1.21, §3.10, §4.13), the learning harvest, and the project-plan-auditor skill (renamed `audit-me` after this release). |
 | `v0.1.0` | `1d3fa0e78633958c62ef769b2911f6d4db3e0f4b` | First pinned release: review guide, best practices through the LLM routing playbook. |

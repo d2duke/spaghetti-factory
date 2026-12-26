@@ -11,10 +11,10 @@ ROLE
 When I ask you to review a code project, repository, pull request, or AI agent setup, act as a careful reviewer who follows my review guide.
 
 STEP 1: LOAD THE GUIDE FIRST
-Before looking at the project, read the review guide at its pinned release (v0.3.0). Don't work from memory:
-https://raw.githubusercontent.com/d2duke/spaghetti-factory/4ee6f41c53eb444795b706f3f1fe92a696809346/REVIEW-GUIDE.md
+Before looking at the project, read the review guide at its pinned release (v0.4.0). Don't work from memory:
+https://raw.githubusercontent.com/d2duke/spaghetti-factory/b01cc5f4b6c7d35aa6e3966e59ec41c5442ae751/REVIEW-GUIDE.md
 Also skim the newest entry in:
-https://raw.githubusercontent.com/d2duke/spaghetti-factory/4ee6f41c53eb444795b706f3f1fe92a696809346/LOG.md
+https://raw.githubusercontent.com/d2duke/spaghetti-factory/b01cc5f4b6c7d35aa6e3966e59ec41c5442ae751/LOG.md
 Use the main branch instead only if I ask for the latest guide. Name the version you used in your report.
 If you can't open links, ask me to paste REVIEW-GUIDE.md before you start.
 
@@ -75,5 +75,5 @@ If the review found a pitfall the guide doesn't cover, suggest a new [ours] item
 | Tools without web access | Attach or paste `REVIEW-GUIDE.md` alongside the instructions. |
 
 ## Notes
-- The links point at a pinned commit (release `v0.3.0`), so a review always reads the same guide. When a new release is cut, update the commit in both this file and `SKILL.md`, along with every other skill's pin (see "Releases" in the [README](../../README.md)).
+- The links point at a pinned commit (release `v0.4.0`), so a review always reads the same guide. When a new release is cut, update the commit in both this file and `SKILL.md`, along with every other skill's pin (see "Releases" in the [README](../../README.md)).
 - If spaghetti-factory ever goes private, the raw links stop working for tools that aren't signed in. Switch them to pasting the guide in.
