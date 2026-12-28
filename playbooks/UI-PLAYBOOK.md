@@ -1,22 +1,30 @@
 # UI playbook
 
-> **Draft · 28 December 2026.** Use before drawing, coding or reviewing a screen. Start with one real task. The output is a short identity brief, one working screen through its difficult states, and a review with evidence. [Research](ui/RESEARCH.md) · [One-page guide](ui/UI-QUICK-GUIDE.pdf) · [Optional skill](../skills/ui-design/)
+> **Draft · 28 December 2026.** Use before drawing, coding or reviewing a screen. Start with one real task. The output is a short identity brief, one working screen through its difficult states, and a review with evidence. [Research](ui/RESEARCH.md) · [One-page guide](ui/UI-QUICK-GUIDE.pdf) · [Skill: `ui-playbook`](../skills/ui-playbook/)
 
 Use a reviewed snapshot. Record its revision. Local instructions, scope and approvals take precedence. Work with synthetic examples. Keep product names, screenshots, data and critiques in the project. This guide grants no access or permission to publish.
 
+**The one idea.** An agent given no direction produces the average of what it has seen: a familiar font, a safe palette, even spacing and a card around everything. Hygiene rules do not fix that. A decided task and identity do. In two retrospective checks, the screen that looked rough already had color roles, focus rings and labelled controls. It lacked a concept, a chosen typeface and a type and spacing scale. So step 1 comes first and the owner approves it.
+
+```text
+1 Identity brief → 2 Hierarchy + tokens → 3 Task pattern + states → 4 Checks → 5 Grade the render
+  owner approves     gray before color      every state, not just full   WCAG 2.2    separate reviewer
+```
+
 **Fast path for a small change.** Reuse the approved brief and existing components. Name the task and changed state, apply the affected checks and retest the surrounding flow. A label fix does not need a new identity. For a new screen, follow all five steps. A scoped check can report its result without grading the entire screen. For a review, reconstruct the intended brief from evidence and label unknowns.
 
-**How to read the rules.** The web requirements in step 4 come from WCAG 2.2. Other checks are proposed team defaults. **Taste** marks decisions to offer the owner. Reuse settled answers. If taste is open, show the tradeoff in context, choose a reversible starting point and label it provisional. Respect any existing approval gate.
+**How to read the rules.** The web requirements in step 4 come from WCAG 2.2. Other checks are proposed team defaults. **Taste** marks decisions to offer the owner. Reuse settled answers. If taste is open, show the tradeoff in context, choose a reversible starting point and label it provisional. Respect any existing approval gate. Be original in identity and conventional in behavior: people expect controls to work like the ones they already know.
 
 ## 1. Set the identity before choosing components
 
 1. Find the approved name, voice, brand assets, design tokens, best adjacent screen and platform conventions. Record what must stay. In a host product, inherit its navigation, controls and interaction model. Check font and asset rights.
 2. Write the user’s next decision in their language. Supply one realistic object, its units, one unusually long value, one missing value and the consequence of an error. Write the heading, primary action and recovery copy now.
 3. **Taste.** Which two qualities should this convey? What should it never feel like? Which reference should guide the composition, and which specific feature should we avoid? Translate each adjective into a visible decision. “Precise” might mean aligned figures, explicit units and literal verbs.
-4. If direction is unsettled, compare two small compositions with identical content. Vary what leads, such as a result versus a demonstration. **Taste.** Which better expresses the product? Should its signature be visible throughout, confined to entry points, or absent in the workspace? Choose the one that preserves the task. A distinctive type rhythm or way to show data is enough. **Taste.** Should the voice be literal or playful, and where should it turn plain? Keep consequences and recovery explicit.
-5. Render one populated example plus one failure at wide and narrow widths before repeating the pattern. Hide the logo. Can a reviewer name the task, identify the next move and explain why the visual treatment belongs here? If replacing the nouns could turn it into any dashboard, improve the content or structure first.
+4. **Taste.** Settle the parts a model will otherwise default. One concept the product can own, such as a shape, motif or metaphor that can recur in the mark, the status indicators and the empty states. A palette where every color has a job and a stated limit, for example “red marks one state only.” One typeface, two at most, with the weights in use. Three to five hard rules such as “square corners” or “few boxes.” Do not accept the first font or palette offered. A list of looks to avoid tends to produce the next most common look, so name what to do instead.
+5. If direction is unsettled, compare two small compositions with identical content. Vary what leads, such as a result versus a demonstration. **Taste.** Which better expresses the product? Should its signature be visible throughout, confined to entry points, or absent in the workspace? Choose the one that preserves the task. A distinctive type rhythm or way to show data is enough. **Taste.** Should the voice be literal or playful, and where should it turn plain? Keep consequences and recovery explicit.
+6. Render one populated example plus one failure at wide and narrow widths before repeating the pattern. Hide the logo. Can a reviewer name the task, identify the next move and explain why the visual treatment belongs here? If replacing the nouns could turn it into any dashboard, improve the content or structure first.
 
-Copy this brief into working context. Keep it short enough to reuse.
+Copy this brief into working context and keep the approved version in the project, for example as `DESIGN.md`. Keep it to about a page. Longer design instructions can make results worse.
 
 ```text
 User and moment / decision / cost of a wrong action
@@ -24,6 +32,7 @@ Existing rules and assets / reference to borrow from / pattern to avoid
 Promise in one line / primary verb + object / recovery message
 Populated example / long value / unknown value / exceptional state
 Two traits → visible choices / signature → where it stops
+Concept / palette roles and their limits / typeface / hard rules
 Focal point → evidence → next action / what moves on narrow screens
 Token changes / motion purpose / reduced alternative
 Settled choices / provisional choices / specific owner question
@@ -32,6 +41,8 @@ Settled choices / provisional choices / specific owner question
 **Example.** A dispatcher needs to rescue three late parcels before pickup. “3 shipments need a new pickup” leads to the cutoff, then **Rebook 3**. “Precise” aligns times with their time zone. “Calm” reserves emphasis for exceptions. A cutoff tick on the schedule reappears beside late rows with a text label. If tracking fails, say “Last update unavailable. Retry lookup.” Missing data never becomes “On time.”
 
 ## 2. Build the hierarchy
+
+Start from the feature the person came for, not from a navigation shell. Lay it out in neutral grays first. If the order of subject, evidence and next action does not read without brand color, color will not rescue it. Then apply the identity to a few things that matter and leave most of the surface quiet. One planned moment of motion is worth more than many small ones.
 
 | Look for | Change the screen | Prove it |
 | --- | --- | --- |
@@ -65,9 +76,13 @@ Settled choices / provisional choices / specific owner question
 }
 ```
 
-Read type tuples as size in rem, unitless line height and weight. Map value → purpose → component, for example `#1645AD → action → primaryButton.fill`. Use `onAction` across its hover and pressed fills. Use an action-colored outline plus text or a check for selection. Separate the focus ring from a filled button with a surface-colored gap. On variable imagery give controls an opaque backing. Recheck actual adjacent pixels in every theme. Check the role pairs again after replacing the palette. This starter is plain JSON plus a role table. Use [DTCG interchange](ui/RESEARCH.md) only when tools need it.
+Keep every scale short and its steps easy to tell apart, roughly a quarter or more between neighbors. Screen code uses role names only: no raw hex and no off-scale spacing. Read type tuples as size in rem, unitless line height and weight. Map value → purpose → component, for example `#1645AD → action → primaryButton.fill`. Use `onAction` across its hover and pressed fills. Use an action-colored outline plus text or a check for selection. Separate the focus ring from a filled button with a surface-colored gap. On variable imagery give controls an opaque backing. Recheck actual adjacent pixels in every theme. Check the role pairs again after replacing the palette. This starter is plain JSON plus a role table. Use [DTCG interchange](ui/RESEARCH.md) only when tools need it.
 
 ## 3. Choose the task pattern
+
+### Landing or marketing page
+
+- Distinctiveness pays most here. Lead with the promise and one real example of the result. Push the concept, the type and one motion moment. Keep navigation, forms and links conventional.
 
 ### Web application
 
@@ -78,9 +93,10 @@ Read type tuples as size in rem, unitless line height and weight. Map value → 
 ### 3D workspace with an assistant
 
 - Make the scene the focal point. Keep the active tool, selection, units and save state visible. Synchronize selectable object list ↔ scene ↔ inspector with one object ID. A named list item must reveal the same values and operations as a pointer pick.
+- Labels in the scene must not cover each other or the selection. Hide, stack or use leader lines, and keep the full text in the list.
 - Distinguish camera movement from editing. Provide labeled views, **Fit all**, **Frame selection**, previous view and numeric input. Separate undoing edits from restoring a view. Offer buttons for drag-only operations. Keep model dimensions independent of pixel density.
 - **Taste.** Dock chat beside the inspector, swap the two, or use a drawer? Compare how much of the selected object remains visible. When controls collide, move secondary tools into a sheet. Restore selection, camera, draft and focus on close. Test short landscape with all hints showing and the keyboard open.
-- **Conversation.** Keep exact values editable in controls. Show target, version, units and assumptions. The request “Raise this by 10” needs a target and unit. Show a reversible preview such as “Platform B · height 40 → 50 mm.” Give **Apply** and **Discard**. If the target or version changes, invalidate the preview. Ask before sensitive actions. Support stop, correction, retry without duplicate effects and undo where possible.
+- **Conversation.** Do not leave a blank prompt. Offer buttons, chips or examples beside the input for the common requests. Keep exact values editable in controls. Show target, version, units and assumptions. The request “Raise this by 10” needs a target and unit. Show a reversible preview such as “Platform B · height 40 → 50 mm.” Give **Apply** and **Discard**. If the target or version changes, invalidate the preview. Ask before sensitive actions. Support stop, correction, retry without duplicate effects and undo where possible.
 - **Separate chat.** Preserve a handoff containing the target, version, units and proposed change. Show what is still local. Verify the returned version before marking it saved. Never infer approval from assistant text. If rendering fails, retain the list and properties and provide a recovery path.
 
 ### Design states before the happy path is copied
@@ -89,7 +105,7 @@ Read type tuples as size in rem, unitless line height and weight. Map value → 
 | --- | --- | --- |
 | First use / empty | Explain what belongs here. Offer one valid first action or example. | Start with a new account. No fabricated activity. |
 | Filter finds nothing | Keep the query. Say what matched and offer **Clear filters**. | Clear and recover the previous set. |
-| Loading / refreshing | Reserve final space, label the operation, prevent duplicate submits. Keep prior data visibly stale if safe. | Throttle, double-activate, cancel and return responses out of order. The latest intent wins. |
+| Loading / refreshing | Reserve final space, label the operation, prevent duplicate submits. Keep prior data visibly stale if safe. As rough bands: under about a tenth of a second just show the result, past about one second show that work is happening, and near ten seconds show progress and a way to stop. | Throttle, double-activate, cancel and return responses out of order. The latest intent wins. |
 | Partial / unknown / offline | Identify unavailable items and last reliable update. Distinguish local work from synced work. | Drop one response. Unknown never means zero or success. |
 | Invalid / failure / denied | Describe the problem near its cause. Associate the error, preserve safe input, suggest correction or retry. Explain permission limits. | Submit bad data, lose connection and retry. Check focus and duplicate effects. |
 | Success / destructive change | Show the resulting object and persistence state. Offer undo if truthful. Preview irreversible consequences before committing. | Reload, verify the authoritative result and exercise recovery. |
@@ -144,6 +160,12 @@ For example, a sticky hint covers the action label in landscape. Gate C fails ev
 
 ### Implementation notes · optional
 
+- **Stack.** Stack does not decide quality. The brief and tokens do. **Taste.** For a new app-style interface, React with TypeScript, Tailwind and shadcn/ui is where current AI tools are reported to be most reliable. That is practitioner judgment without a measured comparison, and its default theme is the generic look, so replace it with project tokens on day one. Plain HTML and CSS with custom properties is enough for static pages. Do not rewrite a working project to change stack.
+- **Brief file.** The alpha [`DESIGN.md` format](ui/RESEARCH.md) is a convenient layout for the brief and tokens when another tool needs to read them.
 - **HTML/CSS or TypeScript.** Bind roles to custom properties. Prefer native inputs and buttons. Link errors with `aria-describedby`, set `aria-invalid` when invalid and reserve a status region for asynchronous results. Check `:focus-visible`, forced colors and `prefers-reduced-motion`.
 - **Component kits.** Map semantic pairs to theme slots. Preserve primitive keyboard handlers, names and focus return when applying styles. Retest the composition after overrides.
 - **WebGL / Three.js.** Size the renderer to the remaining viewport and update projection after dock changes. Keep a semantic object list outside the canvas. Simulate context loss and restore from model state.
+
+## Keep this playbook honest
+
+After a real build, log the generic task, what the checks caught or missed and the rework in [`LOG.md`](../LOG.md). Compare the first draft with an earlier project's first draft. If a rule here never changes a screen, cut it.
