@@ -4,6 +4,16 @@ Newest first. Each entry: context, what happened, lessons (linked to [BEST-PRACT
 
 ---
 
+## 2026-12-28: Draft UI playbook and ui-design skill
+
+**Context.** A first screen needs a clear task and product identity. A successful click test can still miss a covered label.
+
+**What changed.** Added the [UI playbook](playbooks/UI-PLAYBOOK.md), [sourced findings](playbooks/ui/RESEARCH.md), [one-page guide](playbooks/ui/UI-QUICK-GUIDE.pdf) and [ui-design](skills/ui-design/) instructions. The skill reads the playbook from the same reviewed snapshot. The portable version carries the procedure until a release can be pinned.
+
+**Evidence and limits.** Two retrospective checks with local samples informed the tests. A separate rehearsal with fictional kiosk notes caught a hidden label and premature success and withheld an unsupported score. The draft has no controlled evidence of better first attempts. For future runs, log the generic task, what the checklist caught or missed, rework and the eventual outcome. Keep private screens and project details out of this log.
+
+---
+
 ## 2026-12-26: Release v0.4.0
 
 **Context.** Reviews read a pinned release, so the lessons merged since `v0.3.0` weren't reaching them.
