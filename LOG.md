@@ -4,6 +4,21 @@ Newest first. Each entry: context, what happened, lessons (linked to [BEST-PRACT
 
 ---
 
+## 2026-12-28: UI design playbook (draft)
+
+**Context.** First-draft interfaces from agents kept coming out rough across projects. One project's interface looked finished only after a brand identity step. The question: what context makes the first draft good?
+
+**What happened.**
+- One `cited-research` run at full depth: two rounds with a self-critique between them, then a stress test against two real projects (a paid web tool and a 3D design tool).
+- The stress test changed the answer. The rough project already had colour variables, focus rings and labelled controls. What it lacked was a concept, a typeface choice and type and spacing scales. So the playbook leads with a one-page brief and tokens, not with hygiene rules.
+- Added [`playbooks/ui-design.md`](playbooks/ui-design.md) and the tagged report in [`playbooks/research/ui-design-2026-12.md`](playbooks/research/ui-design-2026-12.md).
+
+**Lessons.** None promoted yet. The playbook is a draft until a new build tries it.
+
+**Evidence and limits.** Self-checked, no independent reviewer. Several primary sources were seen only in search previews, and fetched pages came back as summaries. No measured evidence that a brief improves AI-built UI. A second research run is planned before deciding on a skill.
+
+---
+
 ## 2026-12-26: Release v0.4.0
 
 **Context.** Reviews read a pinned release, so the lessons merged since `v0.3.0` weren't reaching them.
