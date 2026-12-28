@@ -13,6 +13,7 @@ Reusable instructions for AI tools, used across the owner's personal projects. S
 | [`learning-harvest`](learning-harvest/) | Reads the repos the owner names (read-only), generalizes reusable lessons, and opens a draft PR here for the owner's privacy and accuracy review. Run by hand. Draft: one run so far (2026-12-26); log runs in [LOG.md](../LOG.md). |
 | [`audit-me`](audit-me/) | Impartial peer review of a plan or proposal before you commit: matches depth to the stakes, tests the status quo and the strongest rival as hard as the plan, and commits to one verdict with what would flip it. v6, validated for reversible decisions only (see the 2026-12-12 calibration entry in [LOG.md](../LOG.md) and practice 1.21). |
 | [`cited-research`](cited-research/) | Researches a question and returns a sourced report: matches depth to the stakes, looks for evidence against the expected answer, tags key claims, and re-checks every citation before reporting. Read-only. Draft: one self-checked run so far, no comparison against a bare prompt; log runs in [LOG.md](../LOG.md). |
+| [`ui-design`](ui-design/) | Before building or reviewing a screen, load the [UI playbook](../playbooks/UI-PLAYBOOK.md) from the same reviewed snapshot. Establish the identity, exercise the task and report evidence against the rubric. Draft. Log anonymized real runs and missed defects in [LOG.md](../LOG.md). |
 
 ## Adding or changing a skill
 
