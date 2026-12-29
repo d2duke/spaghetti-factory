@@ -1,11 +1,12 @@
 # Skills
 
-Reusable instructions for AI tools, used across the owner's personal projects. Some serve the learning notebook (`project-review`, `learning-harvest`); others are general-purpose (`audit-me`, `cited-research`). Each skill has its own folder:
+Reusable instructions for AI tools, used across the owner's personal projects. Some serve the learning notebook (`project-review`, `learning-harvest`); others are general-purpose (`audit-me`, `cited-research`, `name-studio`). Each skill has its own folder:
 
 | File | Use it with |
 | --- | --- |
 | `SKILL.md` | Claude (Agent Skills format: frontmatter with `name` and `description`, then instructions). Source of truth. |
 | `PORTABLE.md` | Any other AI tool: a paste-ready block plus where to put it. |
+| `references/` (optional) | Longer material that `SKILL.md` loads by relative path when a step needs it. |
 
 | Skill | What it does |
 | --- | --- |
@@ -14,11 +15,12 @@ Reusable instructions for AI tools, used across the owner's personal projects. S
 | [`audit-me`](audit-me/) | Impartial peer review of a plan or proposal before you commit: matches depth to the stakes, tests the status quo and the strongest rival as hard as the plan, and commits to one verdict with what would flip it. v6, validated for reversible decisions only (see the 2026-12-12 calibration entry in [LOG.md](../LOG.md) and practice 1.21). |
 | [`cited-research`](cited-research/) | Researches a question and returns a sourced report: matches depth to the stakes, looks for evidence against the expected answer, tags key claims, and re-checks every citation before reporting. Read-only. Draft: one self-checked run so far, no comparison against a bare prompt; log runs in [LOG.md](../LOG.md). |
 | [`ui-playbook`](ui-playbook/) | Before building or reviewing a screen, load the [UI playbook](../playbooks/UI-PLAYBOOK.md) from the same reviewed snapshot. Establish the identity, exercise the task and report evidence against the rubric. Draft. Log anonymized real runs and missed defects in [LOG.md](../LOG.md). |
+| [`name-studio`](name-studio/) | Names a business, product or brand: writes a brief, explores separate creative territories, generates several hundred candidates, chooses on merit and stress-tests them, and only then screens collisions, trademarks and domains. Hands finalists to clearance and never calls a name clear. The depth is in its `references/` folder. Draft: one real run so far (2026-12-28), no comparison against a bare prompt; log runs in [LOG.md](../LOG.md). |
 
 ## Adding or changing a skill
 
 1. **It belongs here only if it's general and public-safe.** It helps in more than one project, and nothing in it is private: no employer, customer, people or personal details, private repo links or secret names. Skills that are personal stay in your own Claude account, not in this public repo. (REVIEW-GUIDE `E5`)
-2. **One folder, two files.** `skills/<name>/SKILL.md` with frontmatter `name` equal to the folder name and a `description` that says when to use it. `PORTABLE.md` says `SKILL.md` is the source of truth, and either loads it by link (preferred: nothing to keep in sync) or carries a hand-written version.
+2. **One folder, two files, plus optional references.** `skills/<name>/SKILL.md` with frontmatter `name` equal to the folder name and a `description` that says when to use it. `PORTABLE.md` says `SKILL.md` is the source of truth, and either loads it by link (preferred: nothing to keep in sync) or carries a hand-written version. A long skill may add a `references/` folder of Markdown files that `SKILL.md` points to by relative path; nothing else goes in the folder.
 3. **Change both files in the same PR.** If `PORTABLE.md` copies the content rather than linking to `SKILL.md`, a `SKILL.md` change needs a matching `PORTABLE.md` change. A change to the frontmatter alone (`name`, `description`) doesn't, since `PORTABLE.md` has its own wording for when to use it. A pinned commit must be the same in both.
 4. **List it** in the table above and in the [`README.md`](../README.md) `skills/` row.
 5. **Say how proven it is.** Mark a new skill as a draft in its table row until real runs back it up, and say how runs get logged (an issue template, or a `LOG.md` entry).

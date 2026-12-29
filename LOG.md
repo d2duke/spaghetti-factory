@@ -4,6 +4,22 @@ Newest first. Each entry: context, what happened, lessons (linked to [BEST-PRACT
 
 ---
 
+## 2026-12-28: New draft skill, name-studio
+
+**Context.** An assistant-run naming process kept returning weak names: two-word mashups and obscure references. It checked domain availability on every idea before judging any of them, so availability was choosing the names.
+
+**What changed.** Added [name-studio](skills/name-studio/): a naming skill that writes a brief first, explores separate creative territories, generates several hundred candidates, chooses on merit, stress-tests, and only then screens collisions, trademarks and domains. It is the first skill here with a `references/` folder, and rule 2 in [skills/README.md](skills/README.md) now allows one. The method draws on published naming-agency practice and on research into why language-model ideas converge; the sources are listed in the skill's `references/sources.md`.
+
+**Lessons.** None promoted. Candidates from the first run, to promote only if later runs repeat them:
+1. Filter on merit before availability. A check that runs first selects for whatever nobody else wanted.
+2. Record what killed each past favourite. When a constraint changes, the favourite may be alive again.
+3. Run slow checks (web searches) after cheap ones, and label anything dropped from memory rather than from a search.
+4. Hand over the next step unasked. The first question after choosing was how to use and clear the choice.
+
+**Evidence and limits.** One real run on 2026-12-28, by one assistant in one context: 10 territories, 623 raw names, 40 kept on merit, 9 checked for collisions, 7 left standing; the owner sent two to clearance. The run departed from the skill in four ways (no subagents, word banks from memory, collision checks on 9 of 40, a simulated cold read) and the skill was revised afterwards, so the revised steps are untested. No comparison against a bare prompt. No trademark screen ran, and the skill does not clear names. `check-skills.py` passes.
+
+---
+
 ## 2026-12-28: One UI playbook from two drafts
 
 **Context.** Two assistants each drafted UI guidance on the same day. The owner wanted one playbook and one skill.
