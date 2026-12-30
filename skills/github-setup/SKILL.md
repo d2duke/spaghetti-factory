@@ -41,7 +41,7 @@ Use the GitHub CLI or API (`gh api repos/OWNER/REPO...`). Read all of these befo
 | Visibility, default branch, merge types, auto-merge, auto-delete, your access | the repository itself |
 | Rulesets, and each one's details | `/rulesets`, then `/rulesets/ID` |
 | Rules that really apply to the default branch | `/rules/branches/BRANCH`, and `protected` in `/branches/BRANCH` |
-| Older branch protection | `/branches/BRANCH/protection` (404 means none) |
+| Older branch protection | `/branches/BRANCH/protection` (only the message "Branch not protected" means none) |
 | Checks that really ran, by name and app | `/commits/SHA/check-runs` on the default branch and on a recent pull request's head |
 | Actions defaults | `/actions/permissions`, `/actions/permissions/workflow` |
 | Dependabot alerts and updates | `/vulnerability-alerts`, `/automated-security-fixes`, `.github/dependabot.yml` |
@@ -50,10 +50,12 @@ Use the GitHub CLI or API (`gh api repos/OWNER/REPO...`). Read all of these befo
 | Branches, pull requests, tags, releases | their lists, every page |
 | Workflows | every file in `.github/workflows` and `.github/actions` |
 
+A plain 404 can mean "off" or "you lack admin access". Read it as off only when your access shows admin; otherwise it is not visible. The same goes for a ruleset with no `bypass_actors` field: missing is not empty.
+
 Also find out:
 
 - **What the plan allows.** Rulesets and branch protection on a private repository need a paid plan (Pro for a personal account). An "upgrade" error on `/rulesets` means the plan lacks them; an empty list means they are available and none is set. A ruleset can say "active" and still not be enforced, so trust `protected: true` and `/rules/branches/BRANCH`.
-- **What a new rule would break.** Look for direct commits on the default branch (first-parent commits that didn't come from a pull request), workflows that push to it, and bots that open pull requests. Pull requests opened with a workflow's built-in token usually don't start the checks, so a required check would leave them stuck.
+- **What a new rule would break.** Look for direct commits on the default branch (first-parent commits that didn't come from a pull request), workflows that push to it, and bots that open pull requests. Checks on a pull request opened with a workflow's built-in token don't start by themselves: somebody with write access has to approve the run. Look too for workflows that write but have no `permissions:` block (a read-only default breaks them), and for actions that a pinning or allowed-actions rule would refuse.
 - **Overlap.** All matching rulesets and branch protection apply together and the strictest wins. Two rulesets for one branch are confusing: suggest one.
 
 ## 3. Compare
@@ -69,11 +71,12 @@ Also find out:
 ### Level 2: Protected
 
 - **Pull request required** on the default branch. With one person, use **0 approvals**: you can't approve your own pull request, so 1 would lock you out.
-- **Required checks**, by the exact job names seen on real runs, with GitHub Actions as the expected source. Only require a job that runs on every pull request: a workflow skipped by a path or branch filter stays "pending" and blocks the merge, while a job skipped by a condition counts as passed. A check must have passed in the last 7 days to be selectable on the settings page.
+- **Required checks**, by the exact job names seen on real runs, with GitHub Actions as the expected source. Only require a job that runs on every pull request: a workflow skipped by a path or branch filter stays "pending" and blocks the merge, while a job skipped by a condition counts as passed. A check must have passed in the last 7 days to be selectable on the settings page. If no job runs on every pull request yet, leave this rule out and suggest adding one: requiring a check that never reports blocks every merge.
 - **"Up to date before merging" off** unless pull requests have broken each other after merging. With several agents it forces a rerun of every open pull request after each merge.
 - **No bypass list.** Agents often act as the owner's own account, so an admin bypass is also theirs. In an emergency the owner can switch the ruleset off for a minute.
+- **Be honest about what this stops.** It stops accidents. An agent using the owner's account can still merge its own passing pull request, and with admin access can switch the rules off. Where possible, give agents access without administration rights.
 - **Dependabot security updates on.**
-- **Workflow token read-only by default**, with write access given per job. "Allow Actions to create and approve pull requests" off unless a workflow needs it.
+- **Workflow token read-only by default**, with write access given per job. First add the missing `permissions:` blocks by pull request, then change the default. "Allow Actions to create and approve pull requests" off unless a workflow needs it.
 - **Actions pinned** to a full commit ID, or an Actions lockfile.
 - **Old branches cleaned up once** (step 5).
 - **Auto-merge** is a choice, not a gap. On, anyone who can write can queue a merge that lands when the checks pass. Leave it off unless the owner wants that.
@@ -85,7 +88,7 @@ Also find out:
 - Conversations resolved before merging.
 - Dependabot version updates, grouped and weekly so they don't flood the owner.
 - Secret scanning with push protection. Free on public repositories. GitHub doesn't offer it for a private repository on a personal account, so suggest a secret scanner as a check instead.
-- Only chosen actions allowed, and commit-ID pinning enforced by the setting.
+- Only chosen actions allowed, and commit-ID pinning enforced by the setting, once every workflow already complies.
 - Deployment secrets in an environment limited to the default branch (private repositories need a paid plan). Required reviewers on environments work only on public repositories below Enterprise.
 - Release tags protected from being moved or deleted.
 - Access reviewed: people, deploy keys, webhooks, installed apps, and unused secrets by name.
@@ -118,14 +121,15 @@ Fetch full history first; a shallow clone gives wrong answers. Put every branch 
 
 - A merged branch may still be in use by a running agent. List any with commits from the last day separately.
 - Branches used by another repository you can't read: say so, and ask.
-- Give the owner the list with each branch's full last commit ID. That list is the undo: a branch can be made again from its commit ID.
+- Give the owner the list with each branch's full last commit ID. For merged branches that list is the undo: the commits are in the default branch or its pull request, so the branch can be made again.
+- For moved-on or unmerged branches it is not enough, because GitHub may drop commits nothing points to. Before deleting one, save it outside the repository with `git bundle create FILE BRANCH` and check it with `git bundle verify FILE`.
 
 ## 6. Apply what was approved
 
 1. Save the current settings and the branch list, outside the repository, before the first change.
 2. Go in this order: settings that can't block anyone, then branch deletions, then the ruleset last.
 3. Change one item at a time. Update an existing ruleset rather than adding a second one.
-4. Delete a branch only if its tip is still the approved commit: `git push --force-with-lease=refs/heads/NAME:COMMIT origin :refs/heads/NAME`. If it moved, skip it and say so.
+4. Delete a branch only if its tip is still the approved commit: `git push --force-with-lease=refs/heads/NAME:COMMIT origin :refs/heads/NAME`. If it moved, skip it and say so. Just before, check again that no open pull request uses it as head or base.
 5. Read each setting again afterwards. "The command worked" is not evidence. Never test protection by trying to push to the default branch.
 6. Check that every open pull request can still be merged. If a rule blocks one by mistake, say so at once and offer the undo.
 7. Finish with: done and confirmed, not done and why, what is left for the owner, and how to undo each change.

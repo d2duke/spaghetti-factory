@@ -19,7 +19,7 @@ Newest first. Each entry: context, what happened, lessons (linked to [BEST-PRACT
 2. A cloud session may not be allowed to read some settings. Report those as not visible, not as off.
 3. If another repository runs code from this one's default branch, a merge here is a deployment.
 
-**Evidence and limits.** One read-only run on a private prototype. It sorted 79 branches besides the default one: 77 already merged, 1 with an open pull request, 1 with unmerged work. The steps that change settings or delete branches are untested. `check-skills.py` passes.
+**Evidence and limits.** One read-only run on a private project. A separate reviewer tested the guarded branch delete on a scratch repository and found eight faults, now fixed, such as reading every 404 as "off". The steps that change settings or delete branches are untested. `check-skills.py` passes.
 
 ---
 
