@@ -1,6 +1,6 @@
 # Skills
 
-Reusable instructions for AI tools, used across the owner's personal projects. Some serve the learning notebook (`project-review`, `learning-harvest`); others are general-purpose (`audit-me`, `cited-research`, `name-studio`). Each skill has its own folder:
+Reusable instructions for AI tools, used across the owner's personal projects. Some serve the learning notebook (`project-review`, `learning-harvest`); others are general-purpose (`audit-me`, `cited-research`, `name-studio`, `github-setup`). Each skill has its own folder:
 
 | File | Use it with |
 | --- | --- |
@@ -16,6 +16,7 @@ Reusable instructions for AI tools, used across the owner's personal projects. S
 | [`cited-research`](cited-research/) | Researches a question and returns a sourced report: matches depth to the stakes, looks for evidence against the expected answer, tags key claims, and re-checks every citation before reporting. Read-only. Draft: one self-checked run so far, no comparison against a bare prompt; log runs in [LOG.md](../LOG.md). |
 | [`ui-playbook`](ui-playbook/) | Before building or reviewing a screen, load the [UI playbook](../playbooks/UI-PLAYBOOK.md) from the same reviewed snapshot. Establish the identity, exercise the task and report evidence against the rubric. Draft. Log anonymized real runs and missed defects in [LOG.md](../LOG.md). |
 | [`name-studio`](name-studio/) | Names a business, product or brand: writes a brief, explores separate creative territories, generates several hundred candidates, chooses on merit and stress-tests them, and only then screens collisions, trademarks and domains. Hands finalists to clearance and never calls a name clear. The depth is in its `references/` folder. Draft: one real run so far (2026-12-28), no comparison against a bare prompt; log runs in [LOG.md](../LOG.md). |
+| [`github-setup`](github-setup/) | Checks how a GitHub repository is protected and how tidy it is, compares it with one of three levels (light, protected, guarded), and applies only the changes the owner approves, with an undo for each. The first pass is read-only. Draft: one read-only check so far (2026-12-30), no changes applied with it yet; log runs in [LOG.md](../LOG.md). |
 
 ## Adding or changing a skill
 

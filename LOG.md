@@ -4,6 +4,25 @@ Newest first. Each entry: context, what happened, lessons (linked to [BEST-PRACT
 
 ---
 
+## 2026-12-30: New draft skill, github-setup
+
+**Context.** Projects here start light and gain protection only when somebody remembers. A diagnostic for an agent setup was expected to cover branch protection and branch cleanup, but it worked offline and never looked at GitHub.
+
+**What changed.** Added [github-setup](skills/github-setup/): a read-only check of a repository's GitHub settings, workflows and branches, compared with one of three levels (light, protected, guarded), then only the changes the owner approves. It builds on practices 3.1 to 3.7 and adds the settings themselves.
+
+**Checked against.** GitHub's documentation on [rulesets](https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-rulesets/available-rules-for-rulesets), [plans](https://docs.github.com/en/get-started/learning-about-github/githubs-plans), [required checks](https://docs.github.com/en/enterprise-cloud@latest/pull-requests/how-tos/merge-and-close-pull-requests/troubleshooting-required-status-checks), [secret scanning](https://docs.github.com/en/code-security/reference/secret-security/secret-scanning-scope), [environments](https://docs.github.com/en/actions/reference/workflows-and-actions/deployments-and-environments) and [secure Actions use](https://docs.github.com/en/actions/reference/security/secure-use); the OpenSSF [settings guide](https://best.openssf.org/SCM-BestPractices/github/) and [Scorecard checks](https://github.com/ossf/scorecard/blob/main/docs/checks.md); and the settings an existing agent-run repository already uses. Pages were read through a summarizing tool, some from copies up to about two months old.
+
+**Where it departs from that advice, on purpose.** OpenSSF asks for one or two approving reviewers and up-to-date branches. For one person working with agents, a required approval can't be met, and the up-to-date rule reruns every open pull request after each merge. The skill uses 0 approvals plus required checks, and saves the rest for a second person.
+
+**Lessons.** None promoted. Candidates, to promote if later runs repeat them:
+1. When agents act as the owner's account, an admin bypass on a ruleset is a bypass for the agents too.
+2. A cloud session may not be allowed to read some settings. Report those as not visible, not as off.
+3. If another repository runs code from this one's default branch, a merge here is a deployment.
+
+**Evidence and limits.** One read-only run on a private prototype. It sorted 79 branches besides the default one: 77 already merged, 1 with an open pull request, 1 with unmerged work. The steps that change settings or delete branches are untested. `check-skills.py` passes.
+
+---
+
 ## 2026-12-28: New draft skill, name-studio
 
 **Context.** An assistant-run naming process kept returning weak names: two-word mashups and obscure references. It checked domain availability on every idea before judging any of them, so availability was choosing the names.
