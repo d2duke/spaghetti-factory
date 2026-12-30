@@ -122,11 +122,12 @@ Fetch full history first; a shallow clone gives wrong answers. Put every branch 
 - A merged branch may still be in use by a running agent. List any with commits from the last day separately.
 - Branches used by another repository you can't read: say so, and ask.
 - Give the owner the list with each branch's full last commit ID. For merged branches that list is the undo: the commits are in the default branch or its pull request, so the branch can be made again.
-- For moved-on or unmerged branches it is not enough, because GitHub may drop commits nothing points to. Before deleting one, save it outside the repository with `git bundle create FILE BRANCH` and check it with `git bundle verify FILE`.
+- For moved-on or unmerged branches it is not enough, because GitHub may drop commits nothing points to. Before deleting one, fetch, save it with `git bundle create FILE origin/BRANCH`, run `git bundle verify FILE`, and make sure `git bundle list-heads FILE` shows the approved commit ID. To restore: `git fetch FILE refs/remotes/origin/BRANCH:refs/heads/BRANCH`.
+- Give the owner the file and wait until they have it. A cloud session's disk can disappear.
 
 ## 6. Apply what was approved
 
-1. Save the current settings and the branch list, outside the repository, before the first change.
+1. Save the current settings and the branch list before the first change, outside the repository and somewhere the owner keeps, not only on a temporary disk.
 2. Go in this order: settings that can't block anyone, then branch deletions, then the ruleset last.
 3. Change one item at a time. Update an existing ruleset rather than adding a second one.
 4. Delete a branch only if its tip is still the approved commit: `git push --force-with-lease=refs/heads/NAME:COMMIT origin :refs/heads/NAME`. If it moved, skip it and say so. Just before, check again that no open pull request uses it as head or base.
