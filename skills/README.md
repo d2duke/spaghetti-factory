@@ -18,6 +18,8 @@ Reusable instructions for AI tools, used across the owner's personal projects. S
 | [`name-studio`](name-studio/) | Names a business, product or brand: writes a brief, explores separate creative territories, generates several hundred candidates, chooses on merit and stress-tests them, and only then screens collisions, trademarks and domains. Hands finalists to clearance and never calls a name clear. The depth is in its `references/` folder. Draft: one real run so far (2026-12-28), no comparison against a bare prompt; log runs in [LOG.md](../LOG.md). |
 | [`github-setup`](github-setup/) | Checks how a GitHub repository is protected and how tidy it is, compares it with one of three levels (light, protected, guarded), and applies only the changes the owner approves, with an undo for each. The first pass is read-only. Draft: one read-only check so far (2026-12-30), no changes applied with it yet; log runs in [LOG.md](../LOG.md). |
 
+**Kept elsewhere:** `crew-loop` (plan, build and independently review one change) lives with the agent crew in a private repo, so there's no copy here.
+
 ## Adding or changing a skill
 
 1. **It belongs here only if it's general and public-safe.** It helps in more than one project, and nothing in it is private: no employer, customer, people or personal details, private repo links or secret names. Skills that are personal stay in your own Claude account, not in this public repo. (REVIEW-GUIDE `E5`)
