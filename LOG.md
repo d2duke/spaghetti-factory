@@ -4,6 +4,22 @@ Newest first. Each entry: context, what happened, lessons (linked to [BEST-PRACT
 
 ---
 
+## 2026-12-31: One research skill with two modes
+
+**Context.** `cited-research` covered one-off questions. A separate standing-loop method, developed and reviewed privately across several AI tools, covered repeating research. The owner wanted one method with names that are easy to remember.
+
+**What changed.** Added [research](skills/research/) with two modes. **Dive** is `cited-research`, revised. **Patrol** loads the owner's approved standing-loop method and lists the steps that must not be skipped; it doesn't copy the method. `cited-research` stays until `research` has a successful real run, then goes.
+
+**What Dive took from the standing loop.** A tool check before starting; naming the decision and what would change it; up to three assumptions to test; a survey before splitting the question; separate checks for "does the source say this" and "what argues against it"; reading enough context to rule out a negation; who, how direct and how current for decision-critical claims; date, population and sample size for key numbers; counting origins rather than links; and a status plus numbered open questions that a patrol can pick up.
+
+**What it left out, on purpose.** Charters, ledgers, standing roles, evidence schemas, sampling rules and scorecards. They cost more than a one-off question is worth.
+
+**Lessons.** None promoted. This is a design change, not evidence.
+
+**Evidence and limits.** Not yet run under this name, and reviewed only by the assistant that wrote it. The search caps and word counts are still starting guesses. The method's own isolation rule means a patrol may be blocked in a chat that can write to the owner's notes. Next: one full dive on a real question, with the check done in a fresh chat. `check-skills.py` passes.
+
+---
+
 ## 2026-12-30: New draft skill, github-setup
 
 **Context.** Projects here start light and gain protection only when somebody remembers. A diagnostic for an agent setup was expected to cover branch protection and branch cleanup, but it worked offline and never looked at GitHub.
