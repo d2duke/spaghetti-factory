@@ -4,6 +4,25 @@ Newest first. Each entry: context, what happened, lessons (linked to [BEST-PRACT
 
 ---
 
+## 2026-12-31: First dive with the research skill; cited-research removed
+
+**Context.** `cited-research` was kept until [research](skills/research/) had a successful real run. The first one was a full-depth dive on a market question: which jobs small businesses in one industry already pay for that one person could do better.
+
+**What happened.**
+- It ended **partial**, not complete. A tool limit of 20 web calls came before the skill's 25, and insurance, platform terms and how buyers choose suppliers went uncovered.
+- It didn't back the lane an earlier AI chat had favored. Vendors already covered most of that job.
+- The owner accepted the report, so `cited-research` is removed here. It remains in git history and in release `v0.4.0`.
+
+**What went wrong.** The run notes first gave the wrong counts of searches and pages opened. They were corrected when the report was saved.
+
+**Lessons.** None promoted. Candidates, to promote if later runs repeat them:
+1. Count tool calls from the record at the end, not from memory.
+2. When the call limit is below the skill's cap, say at the start which sub-question gets the least coverage.
+
+**Evidence and limits.** One run, checked only by the assistant that wrote it. Pages were read through a summarizing tool, and most prices came from sellers. Patrol hasn't been run. Next: a dive whose check is done in a fresh chat.
+
+---
+
 ## 2026-12-31: One research skill with two modes
 
 **Context.** `cited-research` covered one-off questions. A separate standing-loop method, developed and reviewed privately across several AI tools, covered repeating research. The owner wanted one method with names that are easy to remember.
